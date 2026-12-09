@@ -1,0 +1,67 @@
+.main {
+  width: min(100% - 2rem, 46rem);
+  margin: 0 auto;
+  padding-block: 2.5rem 1rem;
+}
+
+.header {
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.title {
+  margin: 0.5rem 0 0;
+  font-size: clamp(2rem, 1.4rem + 3vw, 3rem);
+  font-weight: 800;
+}
+
+.updated {
+  margin: 0.75rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.intro {
+  margin: 1.25rem 0 0;
+  font-size: 1.1rem;
+}
+
+.content {
+  display: grid;
+  gap: 2rem;
+  padding-top: 2rem;
+}
+
+.section {
+  h2 {
+    margin: 0;
+    font-size: 1.4rem;
+  }
+
+  p,
+  ul {
+    margin: 0.75rem 0 0;
+    color: var(--ink-soft);
+  }
+
+  ul {
+    list-style: disc;
+    padding-left: 1.4rem;
+  }
+
+  li + li {
+    margin-top: 0.35rem;
+  }
+
+  a {
+    color: var(--primary-strong);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+}

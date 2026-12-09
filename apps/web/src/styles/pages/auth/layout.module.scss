@@ -1,75 +1,41 @@
+// Sign in, sign up, onboarding, and the email/password status pages.
+
+.authHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(72rem, 100% - 2rem);
+  min-height: 4.5rem;
+  margin-inline: auto;
+}
+
 .authShell {
-  position: relative;
-  min-height: 100svh;
-  overflow: hidden;
-  isolation: isolate;
-}
+  min-height: calc(100svh - 4.5rem);
 
-.authShell::before,
-.authShell::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  filter: blur(32px);
-}
-
-.authShell::before {
-  inset: 2rem 44% 46% -12%;
-  background: radial-gradient(
-    ellipse,
-    rgba(255, 182, 148, 0.32),
-    transparent 68%
-  );
-}
-
-.authShell::after {
-  inset: 38% -14% -8% 48%;
-  background: radial-gradient(
-    ellipse,
-    rgba(155, 229, 221, 0.34),
-    transparent 68%
-  );
+  &:focus {
+    outline: none;
+  }
 }
 
 .authStage {
-  position: relative;
-  z-index: 10;
-  min-height: 100svh;
-  width: 100%;
   display: grid;
-  place-items: center;
-  padding: 1rem;
+  place-items: start center;
+  width: 100%;
+  padding: clamp(0.5rem, 4vw, 3rem) 1rem 3rem;
 }
 
 .authStageInner {
-  width: min(100%, 72rem);
   display: flex;
   justify-content: center;
+  width: min(100%, 72rem);
 }
 
 .backLink {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  display: inline-block;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--ink-soft);
-  transition: color 150ms ease;
-}
-
-.backLink:hover {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
   color: var(--ink);
-}
-
-@media (min-width: 768px) {
-  .authStage {
-    padding: 1.5rem;
-  }
-
-  .backLink {
-    top: 1.25rem;
-    left: 1.5rem;
-  }
+  font-weight: 700;
+  text-decoration: underline;
 }

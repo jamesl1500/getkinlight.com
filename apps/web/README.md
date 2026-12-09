@@ -8,7 +8,7 @@ Kinlight AI uses Anthropic from the server. Add these values to the web app's lo
 
 ```bash
 ANTHROPIC_API_KEY=your-server-only-key
-ANTHROPIC_MODEL=claude-sonnet-4-6
+ANTHROPIC_MODEL=claude-sonnet-5-5
 ```
 
 `ANTHROPIC_MODEL` is optional. Never expose the Anthropic key through a `NEXT_PUBLIC_` variable or call Anthropic directly from a browser or mobile client.

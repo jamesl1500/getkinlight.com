@@ -1,26 +1,24 @@
+// Sits inside the app shell's top bar (4rem tall).
 .trigger {
   position: fixed;
-  z-index: 45;
-  top: 1.5rem;
-  right: 2rem;
-  width: 2.55rem;
-  height: 2.55rem;
+  z-index: 16;
+  top: 0.625rem;
+  right: max(1rem, env(safe-area-inset-right));
+  width: var(--tap);
+  height: var(--tap);
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--line);
   border-radius: 50%;
-  color: #31566b;
-  background: rgba(250, 253, 253, 0.72);
-  box-shadow:
-    0 8px 24px rgba(25, 72, 88, 0.1),
-    inset 0 1px 0 white;
-  backdrop-filter: blur(18px);
+  color: var(--primary-strong);
+  background: var(--surface);
+  box-shadow: none;
   cursor: pointer;
 }
 
 .trigger:hover {
-  color: #0b6261;
-  background: rgba(255, 255, 255, 0.9);
+  color: var(--primary-strong);
+  background: var(--surface);
 }
 
 .trigger:focus-visible,
@@ -28,7 +26,7 @@
 .actionButton:focus-visible,
 .activity:focus-visible,
 .permissionBanner button:focus-visible {
-  outline: 2px solid rgba(11, 98, 97, 0.55);
+  outline: 2px solid var(--primary-strong);
   outline-offset: 2px;
 }
 
@@ -36,16 +34,16 @@
   position: absolute;
   top: -0.22rem;
   right: -0.3rem;
-  min-width: 1.15rem;
-  height: 1.15rem;
+  min-width: 1.5rem;
+  height: 1.5rem;
   padding-inline: 0.25rem;
   display: grid;
   place-items: center;
-  border: 2px solid #f4fafa;
+  border: 2px solid var(--surface);
   border-radius: 1rem;
-  color: white;
-  background: #c55345;
-  font-size: 0.6rem;
+  color: var(--on-primary);
+  background: var(--danger);
+  font-size: 0.875rem;
   font-weight: 800;
 }
 
@@ -60,8 +58,7 @@
   display: flex;
   justify-content: flex-end;
   padding: 4.75rem 1.5rem 1.5rem;
-  background: rgba(20, 42, 55, 0.2);
-  backdrop-filter: blur(4px);
+  background: rgb(20 40 58 / 35%);
 }
 
 .panel {
@@ -71,13 +68,11 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--line);
   border-radius: 8px;
-  color: #18384d;
-  background: rgba(248, 252, 251, 0.96);
-  box-shadow:
-    0 24px 70px rgba(17, 53, 69, 0.24),
-    inset 0 1px 0 white;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: none;
 }
 
 .header {
@@ -86,7 +81,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem 1rem 0.9rem;
-  border-bottom: 1px solid rgba(61, 105, 119, 0.12);
+  border-bottom: 1px solid var(--line);
 }
 
 .header h2,
@@ -95,15 +90,14 @@
 }
 
 .header h2 {
-  font-family: var(--font-headline), Georgia, serif;
+  font-family: var(--font-body), Georgia, serif;
   font-size: 1.35rem;
 }
 
 .eyebrow {
-  color: #6d8391;
-  font-size: 0.64rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
   font-weight: 750;
-  text-transform: uppercase;
 }
 
 .headerActions {
@@ -115,7 +109,7 @@
 .actionButton,
 .closeButton {
   border: 0;
-  color: #557084;
+  color: var(--ink-soft);
   background: transparent;
   cursor: pointer;
 }
@@ -126,13 +120,13 @@
   gap: 0.35rem;
   padding: 0.45rem;
   font: inherit;
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   font-weight: 700;
 }
 
 .closeButton {
-  width: 2rem;
-  height: 2rem;
+  width: var(--tap);
+  height: var(--tap);
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -145,21 +139,21 @@
   gap: 0.6rem;
   margin: 0.75rem 0.75rem 0;
   padding: 0.7rem;
-  border: 1px solid rgba(22, 111, 110, 0.16);
+  border: 1px solid var(--line);
   border-radius: 7px;
-  color: #31566b;
-  background: rgba(211, 239, 234, 0.46);
-  font-size: 0.72rem;
+  color: var(--primary-strong);
+  background: var(--primary-tint);
+  font-size: 0.875rem;
 }
 
 .permissionBanner button {
   border: 0;
   border-radius: 5px;
   padding: 0.4rem 0.55rem;
-  color: white;
-  background: #146f70;
+  color: var(--on-primary);
+  background: var(--primary);
   font: inherit;
-  font-size: 0.68rem;
+  font-size: 0.875rem;
   font-weight: 750;
   cursor: pointer;
 }
@@ -176,7 +170,7 @@
   gap: 0.7rem;
   padding: 0.75rem;
   border: 0;
-  border-bottom: 1px solid rgba(61, 105, 119, 0.1);
+  border-bottom: 1px solid var(--line);
   color: inherit;
   background: transparent;
   text-align: left;
@@ -184,7 +178,7 @@
 }
 
 .activity:hover {
-  background: rgba(225, 241, 239, 0.45);
+  background: var(--primary-tint);
 }
 
 .activityDot {
@@ -192,12 +186,12 @@
   height: 0.45rem;
   margin-top: 0.4rem;
   border-radius: 50%;
-  background: #b9c8ce;
+  background: var(--surface);
 }
 
 .unread .activityDot {
-  background: #14817e;
-  box-shadow: 0 0 0 3px rgba(20, 129, 126, 0.12);
+  background: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-tint);
 }
 
 .activityCopy {
@@ -207,35 +201,30 @@
 }
 
 .activityCopy strong {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
 }
 
 .activityCopy span {
   overflow-wrap: anywhere;
-  color: #567181;
-  font-size: 0.73rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
   line-height: 1.4;
 }
 
 .activityCopy time {
-  color: #82939e;
-  font-size: 0.64rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
 }
 
 .empty {
   margin: 0;
   padding: 2.5rem 1rem;
-  color: #718596;
-  font-size: 0.78rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
   text-align: center;
 }
 
 @media (max-width: 800px) {
-  .trigger {
-    top: 0.85rem;
-    right: 4.1rem;
-  }
-
   .backdrop {
     align-items: flex-start;
     padding: 4.25rem 0.75rem 5.5rem;

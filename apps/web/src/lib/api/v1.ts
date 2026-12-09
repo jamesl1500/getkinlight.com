@@ -44,19 +44,21 @@ function errorCode(status: number): KinlightApiErrorCode {
   const code =
     status === 401
       ? "AUTH_REQUIRED"
-      : status === 403
-        ? "FORBIDDEN"
-        : status === 409
-          ? "CONFLICT"
-          : status === 413
-            ? "PAYLOAD_TOO_LARGE"
-            : status === 429
-              ? "RATE_LIMITED"
-              : status === 503
-                ? "SERVICE_UNAVAILABLE"
-                : status >= 500
-                  ? "INTERNAL_ERROR"
-                  : "VALIDATION_ERROR";
+      : status === 402
+        ? "PLAN_LIMIT"
+        : status === 403
+          ? "FORBIDDEN"
+          : status === 409
+            ? "CONFLICT"
+            : status === 413
+              ? "PAYLOAD_TOO_LARGE"
+              : status === 429
+                ? "RATE_LIMITED"
+                : status === 503
+                  ? "SERVICE_UNAVAILABLE"
+                  : status >= 500
+                    ? "INTERNAL_ERROR"
+                    : "VALIDATION_ERROR";
   return KinlightApiErrorCodeSchema.parse(code);
 }
 

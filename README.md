@@ -48,7 +48,7 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
 ANTHROPIC_API_KEY=your-server-only-key
 
 # Optional
-ANTHROPIC_MODEL=claude-sonnet-4-6
+ANTHROPIC_MODEL=claude-sonnet-5-5
 UPSTASH_REDIS_REST_URL=https://your-database.upstash.io
 UPSTASH_REDIS_REST_TOKEN=your-token
 ```
@@ -100,6 +100,19 @@ The current Supabase configuration references `supabase/seed.sql`, but the repos
 | `ANTHROPIC_MODEL`                      | No         | Overrides the default Anthropic model               |
 | `UPSTASH_REDIS_REST_URL`               | Production | Upstash REST endpoint for distributed rate limiting |
 | `UPSTASH_REDIS_REST_TOKEN`             | Production | Upstash REST token                                  |
+| `SUPABASE_SECRET_KEY`                  | Production | Server-only key for webhooks, refunds and sign-ups  |
+| `KINLIGHT_SITE_URL`                    | Production | Public origin for emails, Stripe links and sitemap  |
+| `KINLIGHT_ENV`                         | Production | `production` allows indexing; `staging` blocks it   |
+| `STRIPE_SECRET_KEY`                    | Billing    | Server-only Stripe key                              |
+| `STRIPE_WEBHOOK_SECRET`                | Billing    | Signing secret for `/api/stripe/webhook`            |
+| `STRIPE_PRICE_PLUS_MONTHLY`            | Billing    | Family Plus monthly Price ID                        |
+| `STRIPE_PRICE_PLUS_YEARLY`             | Billing    | Family Plus yearly Price ID                         |
+| `STRIPE_AUTOMATIC_TAX`                 | No         | `true` once Stripe Tax is configured                |
+| `RESEND_API_KEY`                       | Email      | Server-only Resend key                              |
+| `EMAIL_FROM`                           | Email      | Sender on a domain verified in Resend               |
+| `SUPPORT_INBOX`                        | Email      | Where contact-form messages are delivered           |
+
+See `.env.example` for a commented template.
 
 When both Upstash variables are absent, API v1 uses a bounded in-memory limiter. It also falls back locally if the distributed provider is unavailable.
 
@@ -145,7 +158,7 @@ Run commands from the repository root unless noted otherwise.
 
 ### API
 
-The web deployment owns the server API. New clients should use `/api/v1`; legacy `/api/*` routes remain available during migration. The v1 wrapper provides stable error codes, request IDs, no-store responses, payload limits, rate-limit headers, and structured request timing logs.
+The web deployment owns the server API, served only from `/api/v1`. The proxy returns 404 for other `/api/*` paths, except `/api/health` and the Stripe webhook at `/api/stripe/webhook`. The v1 wrapper provides stable error codes, request IDs, no-store responses, payload limits, rate-limit headers, and structured request timing logs.
 
 `@getkinlight.com/shared` exports `createKinlightApiClient`, request and response schemas, and platform-neutral domain contracts. Browser and mobile callers inject their Supabase access token instead of duplicating transport logic.
 
@@ -153,13 +166,21 @@ The web deployment owns the server API. New clients should use `/api/v1`; legacy
 
 Supabase manages sessions and Postgres access. The Next.js proxy refreshes browser auth, while server components and API handlers validate the current user. Household data is protected by RLS; authorization must be based on database ownership and membership, never user-editable metadata.
 
+### Plans and billing
+
+Free households get one household, five people and 10 AI requests a month. Family Plus ($12 a month or $120 a year, with a 14-day trial) allows three households, unlimited people and 500 AI requests a month. Limits are enforced in Postgres (`supabase/migrations/20261208120000_add_billing_plans_and_marketing_leads.sql`); Stripe Checkout and the customer portal handle payment, and the webhook keeps `billing_subscriptions` current. The mobile app does not sell subscriptions.
+
+### Marketing funnels
+
+Audience pages live at `/for/<audience>` and paid-ad landing pages at `/start/<campaign>` (not indexed). The care handoff checklist at `/guides/care-handoff-checklist` collects emails with double opt-in through Resend. Campaign labels (`utm_*`) are kept per browser tab in session storage. They are saved with checklist sign-ups, and attached to analytics events only when analytics consent is given.
+
 ### AI
 
 Anthropic calls run only on the server. Shared schemas keep AI requests and responses provider-neutral for web and mobile consumers. Schedule and document extraction results are proposals: users must explicitly confirm them before data is written.
 
 ## Testing and Quality
 
-Vitest covers application libraries, UI components, AI behavior, API routes, and v1 wrapper contracts. Global coverage thresholds are enforced at 80% for statements, branches, functions, and lines.
+Vitest covers application libraries, UI components, AI behavior, API routes, and v1 wrapper contracts. Global coverage thresholds are enforced at 85% for statements, branches, functions, and lines.
 
 Playwright checks public pages in desktop Chromium, tablet Firefox, and mobile WebKit, including accessibility, navigation, responsive overflow, and security headers. Authenticated staging checks are activated only when staging credentials are present.
 

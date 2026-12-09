@@ -115,7 +115,7 @@ export function CareWorkspace({
 
   if (!recipient) {
     return (
-      <main className={styles.carePage}>
+      <div className={styles.carePage}>
         <header className={styles.pageHeader}>
           <div>
             <p>Care workspace</p>
@@ -149,7 +149,7 @@ export function CareWorkspace({
             onSaved={(id) => router.push(`/care?recipient=${id}`)}
           />
         )}
-      </main>
+      </div>
     );
   }
 
@@ -164,7 +164,7 @@ export function CareWorkspace({
   );
 
   return (
-    <main className={styles.carePage}>
+    <div className={styles.carePage}>
       <header className={styles.pageHeader}>
         <div>
           <p>Care workspace</p>
@@ -241,6 +241,7 @@ export function CareWorkspace({
             key={tab}
             type="button"
             className={activeTab === tab ? styles.activeTab : ""}
+            aria-pressed={activeTab === tab}
             onClick={() => selectTab(tab)}
           >
             {tabLabels[tab]}
@@ -510,7 +511,7 @@ export function CareWorkspace({
           }}
         />
       )}
-    </main>
+    </div>
   );
 }
 

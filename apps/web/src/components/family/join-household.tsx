@@ -50,7 +50,7 @@ export function JoinHousehold({
   }
 
   return (
-    <main className={styles.joinPage}>
+    <div className={styles.joinPage}>
       <section className={styles.joinPanel}>
         <span className={styles.icon}>
           {hasJoined ? (
@@ -103,6 +103,6 @@ export function JoinHousehold({
           </span>
         </aside>
       </section>
-    </main>
+    </div>
   );
 }

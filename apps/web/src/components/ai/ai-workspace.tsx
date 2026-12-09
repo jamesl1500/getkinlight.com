@@ -187,18 +187,18 @@ export function AiWorkspace({
 
   if (households.length === 0) {
     return (
-      <main className={styles.workspace}>
+      <div className={styles.workspace}>
         <div className={styles.empty}>
           <Sparkles size={24} aria-hidden />
           <h1>Kinlight AI</h1>
           <p>Create a household before using family intelligence tools.</p>
         </div>
-      </main>
+      </div>
     );
   }
 
   return (
-    <main className={`${styles.workspace} ${embedded ? styles.embedded : ""}`}>
+    <div className={`${styles.workspace} ${embedded ? styles.embedded : ""}`}>
       <header className={styles.header}>
         <div>
           <p>Family intelligence</p>
@@ -374,7 +374,11 @@ export function AiWorkspace({
               <h2>Caregiver handoff</h2>
             </div>
           </header>
+          <label className={styles.fieldLabel} htmlFor="handoff-recipient">
+            Who is the handoff about?
+          </label>
           <select
+            id="handoff-recipient"
             value={recipientId}
             onChange={(event) => setRecipientId(event.target.value)}
           >
@@ -565,7 +569,7 @@ export function AiWorkspace({
           )}
         </article>
       </section>
-    </main>
+    </div>
   );
 }
 

@@ -1,8 +1,10 @@
 import {
   FamilyMutationRequestSchema,
   FamilyMutationResponseSchema,
+  FamilyWorkspaceResponseSchema,
   createKinlightServerClient,
 } from "@getkinlight.com/shared";
+import { getFamilyWorkspaceData } from "@/lib/family";
 import { NextResponse } from "next/server";
 
 function bearerToken(request: Request) {
@@ -16,15 +18,53 @@ function response(
   message: string,
   status: number,
   invitationToken: string | null = null,
+  householdId: string | null = null,
 ) {
   return NextResponse.json(
     FamilyMutationResponseSchema.parse({
       ok: status < 400,
       message,
       invitationToken,
+      ...(householdId ? { householdId } : {}),
     }),
     { status },
   );
+}
+
+export async function GET(request: Request) {
+  const accessToken = bearerToken(request);
+  if (!accessToken)
+    return NextResponse.json(
+      { ok: false, message: "Your session has expired." },
+      { status: 401 },
+    );
+
+  const supabase = createKinlightServerClient(accessToken);
+  const { data: userData, error: userError } =
+    await supabase.auth.getUser(accessToken);
+  if (userError || !userData.user)
+    return NextResponse.json(
+      { ok: false, message: "Your session has expired." },
+      { status: 401 },
+    );
+
+  try {
+    const householdId =
+      new URL(request.url).searchParams.get("household") ?? undefined;
+    const workspace = await getFamilyWorkspaceData(householdId, supabase);
+    return NextResponse.json(
+      FamilyWorkspaceResponseSchema.parse({
+        ok: true,
+        message: "Family workspace loaded.",
+        ...workspace,
+      }),
+    );
+  } catch {
+    return NextResponse.json(
+      { ok: false, message: "Unable to load the family workspace." },
+      { status: 400 },
+    );
+  }
 }
 
 export async function POST(request: Request) {
@@ -45,6 +85,16 @@ export async function POST(request: Request) {
     return response("Your session has expired.", 401);
 
   const input = body.data;
+
+  if (input.action === "create-household") {
+    const { data, error } = await supabase
+      .from("households")
+      .insert({ name: input.name, created_by: userData.user.id })
+      .select("id")
+      .single();
+    if (error || !data) return mutationError(error);
+    return response("Your household is ready.", 200, null, data.id);
+  }
 
   if (input.action === "accept-invitation") {
     const { error } = await supabase.rpc("accept_household_invitation", {

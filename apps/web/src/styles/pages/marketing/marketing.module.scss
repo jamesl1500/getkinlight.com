@@ -1,0 +1,687 @@
+// Public pages. One column on phones; grids open up only when each column can
+// stay comfortably wide at any text size (auto-fit + rem minimums).
+
+.page {
+  padding-block: 2rem 0;
+}
+
+.container {
+  width: min(72rem, 100% - 2rem);
+  margin-inline: auto;
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(3rem, 8vw, 5.5rem);
+}
+
+/* ---------- type ---------- */
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.display {
+  margin: 0;
+  font-size: clamp(2rem, 1.4rem + 3vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.lead {
+  margin: 1.25rem 0 0;
+  max-width: 36rem;
+  color: var(--ink-soft);
+  font-size: 1.15rem;
+}
+
+.prose {
+  margin: 0.75rem 0 0;
+  max-width: 40rem;
+  color: var(--ink-soft);
+
+  strong {
+    color: var(--ink);
+  }
+}
+
+.highlight {
+  // A marker stroke behind the words; the words keep full contrast.
+  background: linear-gradient(
+    transparent 66%,
+    var(--sun-tint) 66%,
+    var(--sun-tint) 94%,
+    transparent 94%
+  );
+}
+
+/* ---------- actions ---------- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.btnPrimary,
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  border: 2px solid var(--primary);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  padding: 0.5rem 1.6rem;
+  text-align: center;
+}
+
+.btnPrimary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.btnPrimary:hover {
+  background: var(--primary-strong);
+  border-color: var(--primary-strong);
+}
+
+.btnPrimary:disabled {
+  opacity: 0.65;
+}
+
+.btnGhost {
+  background: var(--surface);
+  color: var(--primary-strong);
+}
+
+.btnGhost:hover {
+  background: var(--primary-tint);
+}
+
+@media (max-width: 30rem) {
+  .actions > .btnPrimary,
+  .actions > .btnGhost {
+    width: 100%;
+  }
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--primary-strong);
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+/* ---------- surfaces ---------- */
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.cardPad {
+  padding: clamp(1.25rem, 4vw, 2rem);
+
+  > :first-child {
+    margin-top: 0;
+  }
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+
+.heroCopy {
+  min-width: 0;
+}
+
+.heroCentered {
+  justify-items: center;
+  text-align: center;
+
+  .lead {
+    margin-inline: auto;
+  }
+
+  .actions {
+    justify-content: center;
+  }
+}
+
+@media (min-width: 60rem) {
+  .heroSplit {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  font-weight: 700;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  svg {
+    color: var(--primary);
+    flex: 0 0 auto;
+  }
+}
+
+.heroCentered .checks {
+  justify-content: center;
+}
+
+/* ---------- example panel ---------- */
+
+.panel {
+  margin: 0;
+  padding: clamp(1rem, 4vw, 1.5rem);
+
+  figcaption {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding-block: 0.85rem;
+  }
+
+  li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  b {
+    display: block;
+  }
+
+  li div {
+    color: var(--ink-soft);
+    min-width: 0;
+  }
+
+  li div b {
+    color: var(--ink);
+  }
+}
+
+.tileIcon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 auto;
+  border-radius: var(--radius);
+  background: var(--primary-tint);
+  color: var(--primary-strong);
+}
+
+/* ---------- grids ---------- */
+
+.sectionHead {
+  margin-bottom: 1.75rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.grid2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}
+
+.grid3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.5rem;
+
+  p {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+}
+
+a.tile:hover {
+  border-color: var(--primary);
+
+  h2,
+  h3 {
+    text-decoration: underline;
+  }
+}
+
+/* ---------- numbered steps ---------- */
+
+.steps {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+}
+
+.step {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem;
+  counter-increment: step;
+
+  &::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-weight: 800;
+  }
+
+  p {
+    margin: 0.35rem 0 0;
+    color: var(--ink-soft);
+  }
+}
+
+/* ---------- plans ---------- */
+
+// Real radio buttons styled as a segmented switch.
+.toggle {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0 auto;
+  border: 0;
+  padding: 0;
+
+  legend {
+    width: 100%;
+    margin-bottom: 0.6rem;
+    text-align: center;
+    font-weight: 800;
+  }
+
+  label {
+    position: relative;
+    display: inline-flex;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    border: 2px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    padding: 0.5rem 1.25rem;
+    font-weight: 700;
+  }
+
+  input:checked + span {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  input:focus-visible + span {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
+
+.planGrid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  align-items: stretch;
+  max-width: 56rem;
+  margin-inline: auto;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.planFeatured {
+  border: 3px solid var(--primary);
+}
+
+.planTag {
+  align-self: flex-start;
+  border-radius: 999px;
+  background: var(--sun-tint);
+  font-size: 0.9rem;
+  font-weight: 800;
+  padding: 0.2rem 0.85rem;
+}
+
+.planPrice {
+  margin: 0;
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+
+  span {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-left: 0.35rem;
+  }
+}
+
+.planList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+
+  li {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  svg {
+    color: var(--primary);
+    flex: 0 0 auto;
+    margin-top: 0.25rem;
+  }
+}
+
+.planCta {
+  margin-top: auto;
+  display: grid;
+}
+
+.planNote {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+/* ---------- questions ---------- */
+
+.faq {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 48rem;
+}
+
+.faqItem {
+  padding: 0 1.25rem;
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.5rem;
+    padding-block: 0.75rem;
+    font-weight: 800;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: "+";
+    color: var(--primary);
+    font-size: 1.75rem;
+    line-height: 1;
+  }
+
+  &[open] summary::after {
+    content: "\2212";
+  }
+}
+
+.faqAnswer {
+  margin: 0;
+  padding-bottom: 1.25rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- call to action ---------- */
+
+.cta {
+  padding: clamp(1.75rem, 6vw, 3.5rem) clamp(1.25rem, 5vw, 3rem);
+  text-align: center;
+  background: var(--primary-tint);
+  border-color: transparent;
+
+  .prose {
+    margin-inline: auto;
+  }
+
+  .actions {
+    justify-content: center;
+  }
+}
+
+/* ---------- forms ---------- */
+
+.split {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+}
+
+.form {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.formRow {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+
+  label {
+    font-weight: 800;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 3.25rem;
+    border: 2px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 0.65rem 0.85rem;
+  }
+
+  textarea {
+    min-height: 9rem;
+    resize: vertical;
+  }
+}
+
+.checkField {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+
+  input {
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-top: 0.2rem;
+    flex: 0 0 auto;
+    accent-color: var(--primary);
+  }
+}
+
+// Hidden from people, tempting to form-filling bots.
+.trap {
+  position: absolute;
+  left: -10000px;
+}
+
+.formNote {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.formStatus,
+.formError {
+  margin: 0;
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  font-weight: 700;
+}
+
+.formStatus {
+  background: var(--primary-tint);
+}
+
+.formError {
+  background: var(--danger-tint);
+  color: var(--danger);
+}
+
+/* ---------- distraction-free pages ---------- */
+
+.focusHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(72rem, 100% - 2rem);
+  margin-inline: auto;
+  min-height: 4.5rem;
+}
+
+.focusFooter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.5rem;
+  margin-top: 4rem;
+  border-top: 1px solid var(--line);
+  padding: 1rem;
+  color: var(--ink-soft);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    text-decoration: underline;
+  }
+}
+
+@media print {
+  .noPrint {
+    display: none !important;
+  }
+
+  .card {
+    box-shadow: none;
+    border: 0;
+  }
+}
+
+/* Short single-task pages, such as confirming or unsubscribing. */
+.statusCard {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.statusCard > * {
+  margin: 0;
+}

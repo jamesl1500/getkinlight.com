@@ -13,11 +13,21 @@ async function readUserProfile(accessToken: string, userId?: string) {
   }
 
   const client = createKinlightServerClient(accessToken);
-  const { data } = await client
-    .from("profiles")
-    .select("*")
-    .eq("user_id", userId)
-    .maybeSingle();
+  const read = () =>
+    client.from("profiles").select("*").eq("user_id", userId).maybeSingle();
+  // A null profile sends the person to onboarding, so a passing database
+  // hiccup gets one retry rather than sending a set-up account back there.
+  const first = await read();
+  let data = first.data;
+  if (first.error) {
+    console.error(
+      JSON.stringify({
+        type: "auth.profile.read.error",
+        code: first.error.code,
+      }),
+    );
+    data = (await read()).data;
+  }
   const parsed = data ? ProfileSchema.safeParse(data) : null;
 
   return parsed?.success ? parsed.data : null;

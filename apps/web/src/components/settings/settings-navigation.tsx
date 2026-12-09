@@ -1,6 +1,12 @@
 "use client";
 
-import { BellRing, House, LockKeyhole, UserRound } from "lucide-react";
+import {
+  BellRing,
+  CreditCard,
+  House,
+  LockKeyhole,
+  UserRound,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./settings.module.scss";
@@ -25,6 +31,12 @@ const settingsRoutes = [
     icon: House,
   },
   {
+    href: "/settings/billing",
+    label: "Plan and billing",
+    description: "Free or Family Plus",
+    icon: CreditCard,
+  },
+  {
     href: "/settings/preferences",
     label: "Preferences",
     description: "Display and reminders",
@@ -37,19 +49,23 @@ export function SettingsNavigation() {
 
   return (
     <nav className={styles.settingsNav} aria-label="Settings sections">
-      {settingsRoutes.map(({ href, label, description, icon: Icon }) => (
-        <Link
-          key={href}
-          href={href}
-          className={`${styles.settingsNavItem} ${pathname === href ? styles.settingsNavItemActive : ""}`}
-        >
-          <Icon size={18} aria-hidden />
-          <span>
-            <strong>{label}</strong>
-            <small>{description}</small>
-          </span>
-        </Link>
-      ))}
+      <ul>
+        {settingsRoutes.map(({ href, label, description, icon: Icon }) => (
+          <li key={href}>
+            <Link
+              href={href}
+              className={`${styles.settingsNavItem} ${pathname === href ? styles.settingsNavItemActive : ""}`}
+              aria-current={pathname === href ? "page" : undefined}
+            >
+              <Icon size={22} aria-hidden />
+              <span>
+                <strong>{label}</strong>
+                <small>{description}</small>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </nav>
   );
 }

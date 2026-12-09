@@ -178,18 +178,18 @@ export function ConversationWorkspace({
 
   if (!data.selectedHousehold || !conversation) {
     return (
-      <main className={styles.emptyPage}>
+      <div className={styles.emptyPage}>
         <span>
           <House size={28} aria-hidden />
         </span>
         <h1>No household conversation yet</h1>
         <p>Create or join a household to start sharing updates.</p>
-      </main>
+      </div>
     );
   }
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <header className={styles.pageHeader}>
         <div>
           <p>Family communication</p>
@@ -353,6 +353,6 @@ export function ConversationWorkspace({
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

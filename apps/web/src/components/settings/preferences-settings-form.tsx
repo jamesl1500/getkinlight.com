@@ -1,141 +1,174 @@
 "use client";
 
+import {
+  defaultDisplayPreferences,
+  readDisplayPreferences,
+  writeDisplayPreferences,
+  type DisplayPreferences,
+} from "@/lib/display-preferences";
+import {
+  readObservabilityConsent,
+  writeObservabilityConsent,
+  type ObservabilityConsent,
+} from "@/lib/observability";
 import { Check, MonitorCog } from "lucide-react";
 import { useEffect, useState } from "react";
 import styles from "./settings.module.scss";
 
-const PREFERENCES_KEY = "kinlight-device-preferences";
-const PREFERENCES_CHANGED_EVENT = "kinlight-preferences-changed";
+const textSizes = [
+  { value: "default", label: "Standard" },
+  { value: "large", label: "Large" },
+  { value: "larger", label: "Largest" },
+] as const;
 
-type DevicePreferences = {
-  weekStartsOn: "sunday" | "monday";
-  timeFormat: "12-hour" | "24-hour";
-  density: "comfortable" | "compact";
-  reduceMotion: boolean;
-};
-
-const defaults: DevicePreferences = {
-  weekStartsOn: "sunday",
-  timeFormat: "12-hour",
-  density: "comfortable",
-  reduceMotion: false,
-};
+const toggles: Array<{
+  key: Exclude<keyof DisplayPreferences, "textSize">;
+  label: string;
+  hint: string;
+}> = [
+  {
+    key: "highContrast",
+    label: "High contrast",
+    hint: "Darker text and stronger outlines.",
+  },
+  {
+    key: "underlineLinks",
+    label: "Underline all links",
+    hint: "Makes links easier to spot.",
+  },
+  {
+    key: "reduceMotion",
+    label: "Reduce movement",
+    hint: "Turns off sliding and fading effects.",
+  },
+];
 
 export function PreferencesSettingsForm() {
-  const [preferences, setPreferences] = useState(defaults);
+  const [display, setDisplay] = useState(defaultDisplayPreferences);
+  const [observability, setObservability] = useState<ObservabilityConsent>({
+    analytics: false,
+    crashReporting: false,
+  });
   const [isReady, setIsReady] = useState(false);
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
-      const stored = window.localStorage.getItem(PREFERENCES_KEY);
-      if (stored) {
-        try {
-          setPreferences({
-            ...defaults,
-            ...(JSON.parse(stored) as Partial<DevicePreferences>),
-          });
-        } catch {
-          window.localStorage.removeItem(PREFERENCES_KEY);
-        }
-      }
+      setDisplay(readDisplayPreferences());
+      setObservability(readObservabilityConsent());
       setIsReady(true);
     });
-
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
   function save(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    window.localStorage.setItem(PREFERENCES_KEY, JSON.stringify(preferences));
-    window.dispatchEvent(new Event(PREFERENCES_CHANGED_EVENT));
+    writeDisplayPreferences(display);
+    writeObservabilityConsent(observability);
     setSaved(true);
+  }
+
+  function update(next: Partial<DisplayPreferences>) {
+    setDisplay((current) => ({ ...current, ...next }));
+    setSaved(false);
   }
 
   return (
     <form className={styles.settingsForm} onSubmit={save}>
-      <div className={styles.fieldGrid}>
-        <label>
-          <span>Week starts on</span>
-          <select
-            value={preferences.weekStartsOn}
-            onChange={(event) =>
-              setPreferences({
-                ...preferences,
-                weekStartsOn: event.target
-                  .value as DevicePreferences["weekStartsOn"],
-              })
-            }
-            disabled={!isReady}
-          >
-            <option value="sunday">Sunday</option>
-            <option value="monday">Monday</option>
-          </select>
+      <fieldset className={styles.choiceGroup} disabled={!isReady}>
+        <legend>Text size</legend>
+        {textSizes.map((size) => (
+          <label key={size.value} className={styles.checkboxField}>
+            <input
+              type="radio"
+              name="textSize"
+              value={size.value}
+              checked={display.textSize === size.value}
+              onChange={() => update({ textSize: size.value })}
+            />
+            <span>
+              <strong>{size.label}</strong>
+            </span>
+          </label>
+        ))}
+      </fieldset>
+
+      <fieldset className={styles.choiceGroup} disabled={!isReady}>
+        <legend>Reading and movement</legend>
+        {toggles.map((toggle) => (
+          <label key={toggle.key} className={styles.checkboxField}>
+            <input
+              type="checkbox"
+              checked={display[toggle.key]}
+              onChange={(event) =>
+                update({ [toggle.key]: event.target.checked })
+              }
+            />
+            <span>
+              <strong>{toggle.label}</strong>
+              <small>{toggle.hint}</small>
+            </span>
+          </label>
+        ))}
+      </fieldset>
+
+      <fieldset className={styles.choiceGroup} disabled={!isReady}>
+        <legend>Help us improve Kinlight</legend>
+        <label className={styles.checkboxField}>
+          <input
+            type="checkbox"
+            checked={observability.analytics}
+            onChange={(event) => {
+              setObservability({
+                ...observability,
+                analytics: event.target.checked,
+              });
+              setSaved(false);
+            }}
+          />
+          <span>
+            <strong>Share anonymous usage counts</strong>
+            <small>
+              A few events, such as which pages are used. Never names, email
+              addresses, care details, or screen recordings.
+            </small>
+          </span>
         </label>
-        <label>
-          <span>Time format</span>
-          <select
-            value={preferences.timeFormat}
-            onChange={(event) =>
-              setPreferences({
-                ...preferences,
-                timeFormat: event.target
-                  .value as DevicePreferences["timeFormat"],
-              })
-            }
-            disabled={!isReady}
-          >
-            <option value="12-hour">12-hour</option>
-            <option value="24-hour">24-hour</option>
-          </select>
+        <label className={styles.checkboxField}>
+          <input
+            type="checkbox"
+            checked={observability.crashReporting}
+            onChange={(event) => {
+              setObservability({
+                ...observability,
+                crashReporting: event.target.checked,
+              });
+              setSaved(false);
+            }}
+          />
+          <span>
+            <strong>Share crash reports</strong>
+            <small>
+              Technical details when something breaks, with your identity and
+              care information removed.
+            </small>
+          </span>
         </label>
-        <label>
-          <span>Schedule density</span>
-          <select
-            value={preferences.density}
-            onChange={(event) =>
-              setPreferences({
-                ...preferences,
-                density: event.target.value as DevicePreferences["density"],
-              })
-            }
-            disabled={!isReady}
-          >
-            <option value="comfortable">Comfortable</option>
-            <option value="compact">Compact</option>
-          </select>
-        </label>
-      </div>
-      <label className={styles.checkboxField}>
-        <input
-          type="checkbox"
-          checked={preferences.reduceMotion}
-          onChange={(event) =>
-            setPreferences({
-              ...preferences,
-              reduceMotion: event.target.checked,
-            })
-          }
-          disabled={!isReady}
-        />
-        <span>
-          <strong>Reduce interface motion</strong>
-          <small>Prefer simpler transitions and fewer animated effects.</small>
-        </span>
-      </label>
+      </fieldset>
+
       <aside className={styles.infoNote}>
         <MonitorCog size={18} aria-hidden />
         <p>
           <strong>Saved on this device</strong>
           <span>
-            These defaults stay in this browser. Account-wide preference sync is
-            not enabled yet.
+            These choices apply to this browser. You can also change text size
+            any time with the Display button at the top of the page.
           </span>
         </p>
       </aside>
       <div className={styles.formActions}>
         {saved && (
-          <p className={styles.successMessage}>
+          <p className={styles.successMessage} role="status">
             <Check size={15} aria-hidden />
             Preferences saved.
           </p>

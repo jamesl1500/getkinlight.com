@@ -1,9 +1,14 @@
 import { z } from "zod";
+import { CareRecipientSchema } from "./care";
 
 const uuid = z.uuid();
 const memberRole = z.enum(["owner", "member", "caregiver"]);
 
 export const FamilyMutationRequestSchema = z.discriminatedUnion("action", [
+  z.object({
+    action: z.literal("create-household"),
+    name: z.string().trim().min(1).max(120),
+  }),
   z.object({
     action: z.literal("rename-household"),
     householdId: uuid,
@@ -43,6 +48,48 @@ export const FamilyMutationResponseSchema = z.object({
   ok: z.boolean(),
   message: z.string(),
   invitationToken: z.string().nullable(),
+  householdId: uuid.optional(),
 });
 
-export type FamilyMutationResponse = z.infer<typeof FamilyMutationResponseSchema>;
+export type FamilyMutationResponse = z.infer<
+  typeof FamilyMutationResponseSchema
+>;
+
+export const FamilyWorkspaceResponseSchema = z.object({
+  ok: z.boolean(),
+  message: z.string(),
+  currentUserId: uuid,
+  households: z.array(
+    z.object({ id: uuid, name: z.string(), createdAt: z.string() }),
+  ),
+  selectedHousehold: z
+    .object({ id: uuid, name: z.string(), createdAt: z.string() })
+    .nullable(),
+  members: z.array(
+    z.object({
+      id: uuid,
+      userId: uuid,
+      role: memberRole,
+      firstName: z.string().nullable(),
+      lastName: z.string().nullable(),
+      username: z.string().nullable(),
+      email: z.string().nullable(),
+      joinedAt: z.string(),
+    }),
+  ),
+  invitations: z.array(
+    z.object({
+      id: uuid,
+      email: z.email(),
+      role: memberRole.exclude(["owner"]),
+      token: z.string(),
+      expiresAt: z.string(),
+    }),
+  ),
+  recipients: z.array(CareRecipientSchema),
+  currentUserRole: memberRole.nullable(),
+});
+
+export type FamilyWorkspaceResponse = z.infer<
+  typeof FamilyWorkspaceResponseSchema
+>;

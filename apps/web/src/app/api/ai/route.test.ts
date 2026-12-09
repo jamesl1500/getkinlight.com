@@ -5,6 +5,11 @@ const mocks = vi.hoisted(() => ({
   context: vi.fn(),
   generate: vi.fn(),
   extract: vi.fn(),
+  refund: vi.fn(async () => ({ error: null })),
+}));
+
+vi.mock("@/lib/supabase/admin", () => ({
+  createAdminClient: () => ({ rpc: mocks.refund }),
 }));
 
 vi.mock("@getkinlight.com/shared", async (importOriginal) => ({
@@ -15,6 +20,7 @@ vi.mock("@/lib/ai/household-context", () => ({
   getHouseholdAiContext: mocks.context,
 }));
 vi.mock("@/lib/ai/anthropic", () => ({
+  aiModel: () => "claude-sonnet-5-5",
   generateStructured: mocks.generate,
   extractDocument: mocks.extract,
 }));
@@ -93,6 +99,8 @@ function client(
     cache?: unknown;
     cacheError?: unknown;
     upsertError?: unknown;
+    plan?: "free" | "plus";
+    allowed?: boolean;
   } = {},
 ) {
   const cacheBuilder = {
@@ -112,6 +120,19 @@ function client(
       })),
     },
     from: vi.fn(() => cacheBuilder),
+    rpc: vi.fn(async (name: string) =>
+      name === "get_household_plan"
+        ? { data: { plan: options.plan ?? "plus" }, error: null }
+        : {
+            data: {
+              allowed: options.allowed ?? true,
+              used: 1,
+              limit: options.plan === "free" ? 10 : 500,
+              plan: options.plan ?? "plus",
+            },
+            error: null,
+          },
+    ),
     cacheBuilder,
   };
 }
@@ -283,5 +304,39 @@ describe("AI API route", () => {
         message: error.message,
       });
     }
+  });
+
+  it("asks free households to request their daily brief", async () => {
+    mocks.createClient.mockReturnValue(client({ plan: "free" }));
+    const result = await POST(
+      request({ action: "daily-brief", householdId, date: "2026-08-02" }),
+    );
+    expect(result.status).toBe(402);
+    expect(mocks.generate).not.toHaveBeenCalled();
+  });
+
+  it("refuses requests once the monthly allowance is used", async () => {
+    mocks.createClient.mockReturnValue(
+      client({ plan: "free", allowed: false }),
+    );
+    const result = await POST(
+      request({ action: "search", householdId, query: "question" }),
+    );
+    expect(result.status).toBe(402);
+    expect(await result.json()).toMatchObject({
+      message: expect.stringContaining("10 free AI requests"),
+    });
+    expect(mocks.generate).not.toHaveBeenCalled();
+  });
+
+  it("gives the request back when generation fails", async () => {
+    mocks.generate.mockRejectedValueOnce(new Error("AI is not configured"));
+    const result = await POST(
+      request({ action: "search", householdId, query: "question" }),
+    );
+    expect(result.status).toBe(503);
+    expect(mocks.refund).toHaveBeenCalledWith("refund_ai_request", {
+      target_household_id: householdId,
+    });
   });
 });

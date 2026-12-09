@@ -75,7 +75,7 @@ export default async function DashboardPage() {
   }).format(new Date());
 
   return (
-    <main className={styles.dashboard}>
+    <div className={styles.dashboard}>
       <header className={styles.welcome}>
         <div>
           <p className={styles.date}>{today}</p>
@@ -115,8 +115,9 @@ export default async function DashboardPage() {
             <p className={styles.cardValue}>{role}</p>
             <p className={styles.cardMeta}>Profile complete</p>
           </div>
-          <span className={styles.checkMark} aria-label="Complete">
+          <span className={styles.checkMark}>
             <Check size={14} aria-hidden />
+            <span className="visually-hidden">Complete</span>
           </span>
         </article>
 
@@ -161,6 +162,6 @@ export default async function DashboardPage() {
           </div>
         </article>
       </section>
-    </main>
+    </div>
   );
 }

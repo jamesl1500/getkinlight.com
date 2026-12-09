@@ -13,8 +13,8 @@ export default function PreferencesSettingsPage() {
           <p className={styles.eyebrow}>Personal defaults</p>
           <h2>Preferences</h2>
           <p>
-            Choose how dates, times, and schedule information are presented on
-            this device.
+            Make Kinlight easier to read on this device, and choose what you
+            share to help us improve it.
           </p>
         </div>
       </div>
