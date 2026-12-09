@@ -1,0 +1,88 @@
+.container {
+  position: relative;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0 0.85rem;
+}
+
+.trigger:hover {
+  background: var(--surface-soft);
+}
+
+.panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  z-index: 60;
+  width: min(18rem, calc(100vw - 2rem));
+  max-height: 70vh;
+  overflow-y: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 16px 40px rgba(20, 40, 58, 0.18);
+  padding: 1rem;
+}
+
+.group {
+  border: 0;
+  margin: 0 0 0.5rem;
+  padding: 0;
+
+  legend {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    padding: 0;
+  }
+}
+
+.sizes {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.size,
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--tap);
+
+  input {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--primary);
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 30rem) {
+  .triggerText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  // Anchor to the viewport so the panel cannot hang off the screen edge.
+  .panel {
+    position: fixed;
+    right: 1rem;
+    top: 4.75rem;
+  }
+}

@@ -1,4 +1,7 @@
-import { getCareScheduleForRange, type CareScheduleItem } from "@/lib/care-schedule";
+import {
+  getCareScheduleForRange,
+  type CareScheduleItem,
+} from "@/lib/care-schedule";
 import { createKinlightServerComponentClient } from "@/lib/supabase/server";
 import type { ScheduleTaskAssignment } from "@getkinlight.com/shared";
 import { getScheduleAssignments } from "@/lib/schedule-assignments";

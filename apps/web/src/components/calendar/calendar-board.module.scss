@@ -7,19 +7,10 @@
 .monthPanel,
 .agendaPanel {
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.62),
-      rgba(255, 255, 255, 0.27)
-    ),
-    rgba(255, 255, 255, 0.2);
-  box-shadow:
-    0 16px 36px rgba(29, 70, 87, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(22px) saturate(145%);
+  background: var(--surface);
+  box-shadow: none;
 }
 .weekdays,
 .monthGrid {
@@ -27,24 +18,26 @@
   grid-template-columns: repeat(7, minmax(0, 1fr));
 }
 .weekdays {
-  border-bottom: 1px solid rgba(89, 127, 139, 0.14);
+  border-bottom: 1px solid var(--line);
 }
 .weekdays span {
-  padding: 0.75rem;
-  color: #61798b;
-  font-size: 0.62rem;
+  padding: 0.6rem 0.15rem;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
   font-weight: 750;
   text-align: center;
-  text-transform: uppercase;
 }
 .day {
   position: relative;
   min-width: 0;
   min-height: 7.4rem;
   padding: 0.55rem;
-  border-right: 1px solid rgba(89, 127, 139, 0.12);
-  border-bottom: 1px solid rgba(89, 127, 139, 0.12);
-  background: rgba(255, 255, 255, 0.16);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
 }
 .day:nth-child(7n) {
   border-right: 0;
@@ -53,7 +46,7 @@
   border-bottom: 0;
 }
 .day:hover {
-  background: rgba(255, 255, 255, 0.56);
+  background: var(--surface);
 }
 .dayOpen {
   position: relative;
@@ -68,33 +61,39 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  color: #31566a;
+  color: var(--primary-strong);
   background: transparent;
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 750;
   line-height: 1;
   cursor: pointer;
 }
 .dayOpen:focus-visible {
-  outline: 2px solid rgba(23, 111, 110, 0.42);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 .day time {
   pointer-events: none;
 }
+// Days from the next or previous month: dimmed but still readable (4.5:1).
 .outsideMonth {
-  opacity: 0.42;
+  background: var(--surface-soft);
+
+  .dayOpen,
+  time {
+    color: var(--ink-soft);
+  }
 }
 .today {
-  background: rgba(219, 244, 239, 0.42);
+  background: var(--primary-tint);
 }
 .today .dayOpen {
-  color: #fff;
-  background: #176f6e;
+  color: var(--on-primary);
+  background: var(--primary);
 }
 .selectedDay {
-  box-shadow: inset 0 0 0 2px rgba(23, 111, 110, 0.38);
+  box-shadow: none;
 }
 .dayItems {
   position: relative;
@@ -108,12 +107,12 @@
   width: 100%;
   padding: 0.24rem 0.35rem;
   border: 0;
-  border-left: 2px solid #2e807d;
+  border-left: 2px solid var(--primary);
   border-radius: 2px;
-  color: #31566a;
-  background: rgba(231, 248, 245, 0.72);
+  color: var(--primary-strong);
+  background: var(--surface);
   font: inherit;
-  font-size: 0.58rem;
+  font-size: 0.875rem;
   font-weight: 650;
   text-align: left;
   text-overflow: ellipsis;
@@ -123,23 +122,23 @@
 .dayItems button:hover,
 .dayItems button:focus-visible {
   filter: saturate(1.25);
-  outline: 1px solid rgba(35, 92, 102, 0.32);
+  outline: 1px solid var(--primary);
 }
 .dayItems button[data-kind="appointment"] {
-  border-color: #c66c4d;
-  background: rgba(255, 235, 225, 0.72);
+  border-color: var(--accent);
+  background: var(--surface);
 }
 .dayItems button[data-kind="medication"] {
-  border-color: #3e6fa2;
-  background: rgba(228, 239, 250, 0.75);
+  border-color: var(--primary-strong);
+  background: var(--surface);
 }
 .dayItems button[data-kind="meal"] {
-  border-color: #947230;
-  background: rgba(250, 242, 219, 0.75);
+  border-color: var(--accent);
+  background: var(--accent-tint);
 }
 .dayItems small {
-  color: #61798b;
-  font-size: 0.56rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
 }
 .agendaPanel {
   min-height: 32rem;
@@ -149,34 +148,32 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  color: #537285;
+  color: var(--ink-soft);
 }
 .agendaHeader p {
   margin: 0;
-  color: #61798b;
-  font-size: 0.72rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
   font-weight: 750;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
 }
 .agendaHeader h2 {
   margin: 0.35rem 0 0;
-  color: #15364e;
-  font-family: var(--font-headline), Georgia, serif;
+  color: var(--ink);
+  font-family: var(--font-body), Georgia, serif;
   font-size: 1.3rem;
-  font-weight: 600;
+  font-weight: 800;
   letter-spacing: 0;
 }
 .agendaHeader button,
 .modal header button {
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.84);
+  width: var(--tap);
+  height: var(--tap);
+  border: 1px solid var(--line);
   border-radius: 6px;
-  color: #315b6d;
-  background: rgba(255, 255, 255, 0.55);
+  color: var(--primary);
+  background: var(--surface);
   cursor: pointer;
 }
 .modalBackdrop {
@@ -191,20 +188,17 @@
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: rgba(13, 42, 56, 0.32);
-  backdrop-filter: blur(12px);
+  background: var(--primary-strong);
 }
 .modal {
   width: min(100%, 42rem);
   max-height: min(90vh, 48rem);
   overflow: auto;
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 1.25rem;
-  background: rgba(244, 250, 250, 0.94);
-  box-shadow:
-    0 28px 80px rgba(12, 42, 56, 0.24),
-    inset 0 1px 0 white;
+  background: var(--surface);
+  box-shadow: none;
 }
 .modal header {
   display: flex;
@@ -214,15 +208,14 @@
 }
 .modal header p {
   margin: 0;
-  color: #61798b;
-  font-size: 0.72rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
   font-weight: 700;
-  text-transform: uppercase;
 }
 .modal h2 {
   margin: 0.35rem 0 0;
-  color: #15364e;
-  font-family: var(--font-headline), Georgia, serif;
+  color: var(--ink);
+  font-family: var(--font-body), Georgia, serif;
   font-size: 1.55rem;
   letter-spacing: 0;
 }
@@ -252,19 +245,19 @@
   display: grid;
   place-items: center;
   min-height: 2.5rem;
-  border: 1px solid rgba(65, 105, 117, 0.18);
+  border: 1px solid var(--line);
   border-radius: 6px;
-  color: #577181;
-  background: rgba(255, 255, 255, 0.52);
-  font-size: 0.72rem;
+  color: var(--ink-soft);
+  background: var(--surface);
+  font-size: 0.875rem;
   font-weight: 700;
   cursor: pointer;
 }
 .typePicker input:checked + span {
-  color: #0b6261;
-  border-color: rgba(11, 98, 97, 0.4);
-  background: rgba(218, 246, 244, 0.78);
-  box-shadow: inset 0 1px 0 white;
+  color: var(--primary-strong);
+  border-color: var(--primary-strong);
+  background: var(--primary-tint);
+  box-shadow: none;
 }
 .fieldGrid {
   display: grid;
@@ -278,8 +271,8 @@
   min-width: 0;
 }
 .fieldGrid label > span {
-  color: #31566a;
-  font-size: 0.72rem;
+  color: var(--primary-strong);
+  font-size: 0.875rem;
   font-weight: 700;
 }
 .fieldGrid input,
@@ -287,20 +280,20 @@
 .fieldGrid textarea {
   width: 100%;
   min-width: 0;
-  border: 1px solid rgba(65, 105, 117, 0.2);
+  border: 2px solid var(--line-strong);
   border-radius: 6px;
   padding: 0.7rem 0.75rem;
-  color: #15364e;
-  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  background: var(--surface);
   font: inherit;
-  font-size: 0.82rem;
+  font-size: 1rem;
   outline: none;
 }
 .fieldGrid input:focus,
 .fieldGrid select:focus,
 .fieldGrid textarea:focus {
-  border-color: rgba(11, 98, 97, 0.5);
-  box-shadow: 0 0 0 3px rgba(11, 98, 97, 0.09);
+  border-color: var(--primary-strong);
+  box-shadow: 0 0 0 3px var(--primary-tint);
 }
 .fullField {
   grid-column: 1/-1;
@@ -315,8 +308,8 @@
 }
 .error {
   margin: 0.75rem 0 0;
-  color: #a43d48;
-  font-size: 0.76rem;
+  color: var(--danger);
+  font-size: 0.875rem;
 }
 .form footer {
   display: flex;
@@ -325,21 +318,21 @@
   margin-top: 1.1rem;
 }
 .form footer button {
-  min-height: 2.5rem;
-  border: 1px solid rgba(65, 105, 117, 0.18);
+  min-height: var(--tap);
+  border: 1px solid var(--line);
   border-radius: 6px;
   padding: 0.65rem 1rem;
-  color: #31566a;
-  background: rgba(255, 255, 255, 0.55);
+  color: var(--primary-strong);
+  background: var(--surface);
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 700;
   cursor: pointer;
 }
 .form footer button:last-child {
-  border-color: #176f6e;
-  color: #fff;
-  background: #176f6e;
+  border-color: var(--primary);
+  color: var(--on-primary);
+  background: var(--primary);
 }
 .form footer button:disabled {
   opacity: 0.5;
@@ -349,17 +342,17 @@
   display: grid;
   justify-items: center;
   padding: 3rem 1rem;
-  color: #557f80;
+  color: var(--ink-soft);
   text-align: center;
 }
 .noHousehold h3 {
   margin: 0.8rem 0 0;
-  color: #284a5e;
+  color: var(--ink);
 }
 .noHousehold p {
   margin: 0.4rem 0 0;
-  color: #61798b;
-  font-size: 0.8rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
 }
 .detailModal {
   width: min(100%, 38rem);
@@ -376,53 +369,51 @@
   gap: 0.55rem;
   min-width: 0;
   padding: 0.8rem;
-  border: 1px solid rgba(65, 105, 117, 0.14);
+  border: 1px solid var(--line);
   border-radius: 6px;
-  color: #34706f;
-  background: rgba(255, 255, 255, 0.5);
+  color: var(--primary);
+  background: var(--surface);
 }
 .detailSummary span {
   display: grid;
   min-width: 0;
-  color: #31566a;
-  font-size: 0.74rem;
+  color: var(--primary-strong);
+  font-size: 0.875rem;
   line-height: 1.45;
 }
 .detailSummary strong {
-  color: #6b8290;
-  font-size: 0.6rem;
-  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
 }
 .detailList {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0;
   margin: 1rem 0 0;
-  border-top: 1px solid rgba(65, 105, 117, 0.15);
+  border-top: 1px solid var(--line);
 }
 .detailList > div {
   min-width: 0;
   padding: 0.8rem 0;
-  border-bottom: 1px solid rgba(65, 105, 117, 0.15);
+  border-bottom: 1px solid var(--line);
 }
 .detailList > div:nth-child(odd) {
   padding-right: 1rem;
 }
 .detailList > div:nth-child(even) {
   padding-left: 1rem;
-  border-left: 1px solid rgba(65, 105, 117, 0.15);
+  border-left: 1px solid var(--line);
 }
 .detailList dt {
-  color: #6b8290;
-  font-size: 0.62rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
   font-weight: 750;
-  text-transform: uppercase;
 }
 .detailList dd {
   overflow-wrap: anywhere;
   margin: 0.28rem 0 0;
-  color: #234a5e;
-  font-size: 0.82rem;
+  color: var(--ink);
+  font-size: 0.875rem;
   line-height: 1.55;
   text-transform: none;
 }
@@ -436,22 +427,22 @@
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  min-height: 2.5rem;
-  border: 1px solid #176f6e;
+  min-height: var(--tap);
+  border: 1px solid var(--primary);
   border-radius: 6px;
   padding: 0.65rem 1rem;
-  color: #fff;
-  background: #176f6e;
+  color: var(--on-primary);
+  background: var(--primary);
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 700;
   cursor: pointer;
 }
 .detailFooter .secondaryButton {
   margin-right: auto;
-  border-color: rgba(65, 105, 117, 0.22);
-  color: #31566a;
-  background: rgba(255, 255, 255, 0.62);
+  border-color: var(--line);
+  color: var(--primary-strong);
+  background: var(--surface);
 }
 @media (max-width: 1100px) {
   .calendarLayout {
@@ -476,16 +467,16 @@
     border: 0;
     border-radius: 50%;
     color: transparent;
-    background: #2e807d;
+    background: var(--primary);
   }
   .dayItems button[data-kind="appointment"] {
-    background: #c66c4d;
+    background: var(--accent);
   }
   .dayItems button[data-kind="medication"] {
-    background: #3e6fa2;
+    background: var(--primary-tint);
   }
   .dayItems button[data-kind="meal"] {
-    background: #947230;
+    background: var(--accent);
   }
   .dayItems small {
     display: none;

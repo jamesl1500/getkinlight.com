@@ -1,0 +1,77 @@
+// Shared control styles for the signed-in app and auth pages, so every screen
+// uses the same large, clearly labelled buttons and fields.
+
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 1.25rem;
+  font: inherit;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+@mixin button-primary {
+  @include button-base;
+  background: var(--primary);
+  color: var(--on-primary);
+
+  &:hover:not(:disabled) {
+    background: var(--primary-strong);
+  }
+}
+
+@mixin button-secondary {
+  @include button-base;
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+
+  &:hover:not(:disabled) {
+    border-color: var(--ink);
+  }
+}
+
+@mixin field {
+  width: 100%;
+  min-height: 3.25rem;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  padding: 0.65rem 0.85rem;
+
+  &::placeholder {
+    color: var(--ink-soft);
+    opacity: 0.85;
+  }
+
+  &:hover {
+    border-color: var(--ink);
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+}
+
+@mixin card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}

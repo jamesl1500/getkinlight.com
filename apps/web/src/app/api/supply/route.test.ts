@@ -175,11 +175,7 @@ describe("supply API route", () => {
   describe("POST", () => {
     it("rejects missing authentication", async () => {
       const response = await POST(
-        mutateRequest(
-          "POST",
-          { householdId, name: "Diapers" },
-          "",
-        ),
+        mutateRequest("POST", { householdId, name: "Diapers" }, ""),
       );
       expect(response.status).toBe(401);
     });
@@ -245,11 +241,7 @@ describe("supply API route", () => {
   describe("PATCH", () => {
     it("rejects missing authentication", async () => {
       const response = await PATCH(
-        mutateRequest(
-          "PATCH",
-          { householdId, itemId, isChecked: true },
-          "",
-        ),
+        mutateRequest("PATCH", { householdId, itemId, isChecked: true }, ""),
       );
       expect(response.status).toBe(401);
     });
@@ -333,7 +325,8 @@ describe("supply API route", () => {
       expect(
         mock.calls.find(
           (call) =>
-            call.source === "household_supply_items" && call.method === "update",
+            call.source === "household_supply_items" &&
+            call.method === "update",
         )?.args[0],
       ).toEqual({ quantity: "2 packs" });
     });

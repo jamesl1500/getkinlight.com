@@ -119,8 +119,7 @@ export async function GET(request: Request) {
       })
     : null;
   const currentUserName =
-    members.find((member) => member.userId === userData.user.id)
-      ?.displayName ??
+    members.find((member) => member.userId === userData.user.id)?.displayName ??
     userData.user.email ??
     "You";
 

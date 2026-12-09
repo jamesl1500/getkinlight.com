@@ -31,7 +31,9 @@ describe("notification devices API route", () => {
   beforeEach(() => vi.clearAllMocks());
 
   it("rejects missing authentication", async () => {
-    const response = await PATCH(request({ action: "unregister", deviceId: "d1" }, ""));
+    const response = await PATCH(
+      request({ action: "unregister", deviceId: "d1" }, ""),
+    );
     expect(response.status).toBe(401);
   });
 

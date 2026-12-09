@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@anthropic-ai/sdk", () => ({
   default: class AnthropicMock {
-    messages = { parse: mocks.parse };
+    beta = { messages: { parse: mocks.parse } };
 
     constructor(options: unknown) {
       mocks.constructor(options);
@@ -89,7 +89,7 @@ describe("Anthropic AI adapter", () => {
     });
     expect(mocks.parse).toHaveBeenCalledWith(
       expect.objectContaining({
-        model: "claude-sonnet-4-6",
+        model: "claude-sonnet-5-5",
         messages: [
           {
             role: "user",

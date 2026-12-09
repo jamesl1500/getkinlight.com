@@ -54,7 +54,10 @@ describe("getSupplyWorkspaceData", () => {
   it("throws when the supply items query fails", async () => {
     mocks.createClient.mockResolvedValue(
       createSupabaseMock({
-        households: { data: [{ id: householdId, name: "Family" }], error: null },
+        households: {
+          data: [{ id: householdId, name: "Family" }],
+          error: null,
+        },
         care_recipients: { data: [], error: null },
         household_supply_items: { data: null, error: new Error("boom") },
       }).client,
@@ -65,7 +68,10 @@ describe("getSupplyWorkspaceData", () => {
   it("resolves recipient and checked-by display names", async () => {
     mocks.createClient.mockResolvedValue(
       createSupabaseMock({
-        households: { data: [{ id: householdId, name: "Family" }], error: null },
+        households: {
+          data: [{ id: householdId, name: "Family" }],
+          error: null,
+        },
         care_recipients: {
           data: [
             {
@@ -127,7 +133,10 @@ describe("getSupplyWorkspaceData", () => {
   it("returns null recipient and checked-by names when there is nothing to resolve", async () => {
     mocks.createClient.mockResolvedValue(
       createSupabaseMock({
-        households: { data: [{ id: householdId, name: "Family" }], error: null },
+        households: {
+          data: [{ id: householdId, name: "Family" }],
+          error: null,
+        },
         care_recipients: { data: [], error: null },
         household_supply_items: {
           data: [
@@ -160,7 +169,10 @@ describe("getSupplyWorkspaceData", () => {
   it("falls back to first name and username, and handles array-shaped recipient rows", async () => {
     mocks.createClient.mockResolvedValue(
       createSupabaseMock({
-        households: { data: [{ id: householdId, name: "Family" }], error: null },
+        households: {
+          data: [{ id: householdId, name: "Family" }],
+          error: null,
+        },
         care_recipients: {
           data: [
             {
@@ -192,7 +204,12 @@ describe("getSupplyWorkspaceData", () => {
         },
         profiles: {
           data: [
-            { user_id: userId, first_name: null, last_name: null, username: "jamie" },
+            {
+              user_id: userId,
+              first_name: null,
+              last_name: null,
+              username: "jamie",
+            },
           ],
           error: null,
         },
@@ -210,7 +227,10 @@ describe("getSupplyWorkspaceData", () => {
   it("returns a null display name when the checked-by profile has no name fields", async () => {
     mocks.createClient.mockResolvedValue(
       createSupabaseMock({
-        households: { data: [{ id: householdId, name: "Family" }], error: null },
+        households: {
+          data: [{ id: householdId, name: "Family" }],
+          error: null,
+        },
         care_recipients: { data: [], error: null },
         household_supply_items: {
           data: [
@@ -232,7 +252,12 @@ describe("getSupplyWorkspaceData", () => {
         },
         profiles: {
           data: [
-            { user_id: userId, first_name: null, last_name: null, username: null },
+            {
+              user_id: userId,
+              first_name: null,
+              last_name: null,
+              username: null,
+            },
           ],
           error: null,
         },

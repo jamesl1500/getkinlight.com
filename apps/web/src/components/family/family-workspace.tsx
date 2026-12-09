@@ -78,7 +78,7 @@ export function FamilyWorkspace({ data }: { data: FamilyWorkspaceData }) {
 
   if (!household) {
     return (
-      <main className={styles.familyPage}>
+      <div className={styles.familyPage}>
         <section className={styles.emptyHousehold}>
           <span>
             <House size={28} aria-hidden />
@@ -87,7 +87,7 @@ export function FamilyWorkspace({ data }: { data: FamilyWorkspaceData }) {
           <p>Visit your dashboard to finish creating your family space.</p>
           <Link href="/dashboard">Go to dashboard</Link>
         </section>
-      </main>
+      </div>
     );
   }
 
@@ -174,7 +174,7 @@ export function FamilyWorkspace({ data }: { data: FamilyWorkspaceData }) {
   }
 
   return (
-    <main className={styles.familyPage}>
+    <div className={styles.familyPage}>
       <header className={styles.pageHeader}>
         <div>
           <p>Household management</p>
@@ -560,7 +560,7 @@ export function FamilyWorkspace({ data }: { data: FamilyWorkspaceData }) {
           }}
         />
       )}
-    </main>
+    </div>
   );
 }
 

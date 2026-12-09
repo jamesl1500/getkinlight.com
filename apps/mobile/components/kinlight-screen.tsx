@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
     gap: Spacing.xl,
   },
   backdrop: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     pointerEvents: "none",
   },
   backdropPlane: {

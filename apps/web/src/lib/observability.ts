@@ -12,6 +12,13 @@ export type ObservabilityConsent = {
 };
 
 export type AnalyticsEvent =
+  // Public funnel
+  | "page_viewed"
+  | "cta_clicked"
+  | "lead_submitted"
+  | "signup_completed"
+  | "checkout_started"
+  // In the app
   | "onboarding_completed"
   | "household_created"
   | "invitation_created"
@@ -34,6 +41,14 @@ export function readObservabilityConsent(): ObservabilityConsent {
       : defaultConsent;
   } catch {
     return defaultConsent;
+  }
+}
+
+export function hasObservabilityDecision() {
+  try {
+    return window.localStorage.getItem(OBSERVABILITY_CONSENT_KEY) !== null;
+  } catch {
+    return true;
   }
 }
 
@@ -74,7 +89,15 @@ export function applyObservabilityConsent(consent: ObservabilityConsent) {
   if (consent.crashReporting && sentryDsn && !sentryInitialized) {
     Sentry.init({
       dsn: sentryDsn,
-      sendDefaultPii: false,
+      // Sentry collects all of this by default. Care content must never leave.
+      dataCollection: {
+        userInfo: false,
+        cookies: false,
+        httpHeaders: false,
+        httpBodies: [],
+        urlQueryParams: false,
+        genAI: { inputs: false, outputs: false },
+      },
       tracesSampleRate: 0,
       replaysSessionSampleRate: 0,
       replaysOnErrorSampleRate: 0,

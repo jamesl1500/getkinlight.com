@@ -65,7 +65,10 @@ describe("getTasksBoardData", () => {
     mocks.createClient.mockResolvedValue(
       createSupabaseMock(
         {
-          households: { data: [{ id: householdId, name: "Family" }], error: null },
+          households: {
+            data: [{ id: householdId, name: "Family" }],
+            error: null,
+          },
           ...emptyScheduleTables,
           schedule_task_assignments: { data: [], error: null },
           household_members: { data: null, error: null },
@@ -85,7 +88,10 @@ describe("getTasksBoardData", () => {
     mocks.createClient.mockResolvedValue(
       createSupabaseMock(
         {
-          households: { data: [{ id: householdId, name: "Family" }], error: null },
+          households: {
+            data: [{ id: householdId, name: "Family" }],
+            error: null,
+          },
           household_events: {
             data: [
               {
@@ -184,7 +190,10 @@ describe("getTasksBoardData", () => {
     mocks.createClient.mockResolvedValue(
       createSupabaseMock(
         {
-          households: { data: [{ id: householdId, name: "Family" }], error: null },
+          households: {
+            data: [{ id: householdId, name: "Family" }],
+            error: null,
+          },
           ...emptyScheduleTables,
           schedule_task_assignments: { data: [], error: null },
           household_members: { data: { role: "member" }, error: null },
@@ -203,7 +212,10 @@ describe("getTasksBoardData", () => {
     mocks.createClient.mockResolvedValue(
       createSupabaseMock(
         {
-          households: { data: [{ id: householdId, name: "Family" }], error: null },
+          households: {
+            data: [{ id: householdId, name: "Family" }],
+            error: null,
+          },
           ...emptyScheduleTables,
           schedule_task_assignments: { data: [], error: null },
           household_members: { data: null, error: null },
@@ -243,8 +255,14 @@ describe("getTasksBoardData", () => {
     expect(data.selectedHousehold).toEqual({ id: householdId, name: "Family" });
     expect(data.members).toEqual([
       { userId, displayName: "jamie" },
-      { userId: "00000000-0000-4000-8000-000000000002", displayName: "robin@example.com" },
-      { userId: "00000000-0000-4000-8000-000000000003", displayName: "Household member" },
+      {
+        userId: "00000000-0000-4000-8000-000000000002",
+        displayName: "robin@example.com",
+      },
+      {
+        userId: "00000000-0000-4000-8000-000000000003",
+        displayName: "Household member",
+      },
     ]);
   });
 });

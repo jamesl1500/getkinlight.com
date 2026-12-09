@@ -6,6 +6,14 @@ import {
   type AiResponse,
 } from "../schemas/ai";
 import {
+  BillingSessionRequestSchema,
+  BillingSessionResponseSchema,
+  BillingStatusResponseSchema,
+  type BillingSessionRequest,
+  type BillingSessionResponse,
+  type BillingStatusResponse,
+} from "../schemas/billing";
+import {
   AuthRequestSchema,
   AuthResponseSchema,
   DeleteAccountRequestSchema,
@@ -106,6 +114,7 @@ export const KinlightApiErrorCodeSchema = z.enum([
   "CONFLICT",
   "PAYLOAD_TOO_LARGE",
   "RATE_LIMITED",
+  "PLAN_LIMIT",
   "SERVICE_UNAVAILABLE",
   "INTERNAL_ERROR",
   "NETWORK_ERROR",
@@ -154,6 +163,7 @@ type RequestOptions<Input, Output> = {
 
 function errorCodeForStatus(status: number): KinlightApiErrorCode {
   if (status === 401) return "AUTH_REQUIRED";
+  if (status === 402) return "PLAN_LIMIT";
   if (status === 403) return "FORBIDDEN";
   if (status === 409) return "CONFLICT";
   if (status === 413) return "PAYLOAD_TOO_LARGE";
@@ -494,6 +504,26 @@ export function createKinlightApiClient(
           input,
           inputSchema: DeleteSupplyItemRequestSchema,
           outputSchema: DeleteSupplyItemResponseSchema,
+        });
+      },
+    },
+    billing: {
+      get(): Promise<BillingStatusResponse> {
+        return request({
+          path: "billing",
+          method: "GET",
+          outputSchema: BillingStatusResponseSchema,
+        });
+      },
+      startSession(
+        input: BillingSessionRequest,
+      ): Promise<BillingSessionResponse> {
+        return request({
+          path: "billing",
+          method: "POST",
+          input,
+          inputSchema: BillingSessionRequestSchema,
+          outputSchema: BillingSessionResponseSchema,
         });
       },
     },

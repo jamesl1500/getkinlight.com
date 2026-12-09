@@ -65,7 +65,10 @@ describe("conversations API route", () => {
   it("returns an empty workspace when the user has no households", async () => {
     const mock = createSupabaseMock(
       { households: { data: [], error: null } },
-      { data: { user: { id: userId, email: "jamie@example.com" } }, error: null },
+      {
+        data: { user: { id: userId, email: "jamie@example.com" } },
+        error: null,
+      },
     );
     mocks.createClient.mockReturnValue(mock.client);
 
@@ -86,9 +89,15 @@ describe("conversations API route", () => {
       {
         households: { data: [household], error: null },
         household_conversations: { data: null, error: null },
-        "rpc:get_household_member_directory": { data: [directoryRow], error: null },
+        "rpc:get_household_member_directory": {
+          data: [directoryRow],
+          error: null,
+        },
       },
-      { data: { user: { id: userId, email: "jamie@example.com" } }, error: null },
+      {
+        data: { user: { id: userId, email: "jamie@example.com" } },
+        error: null,
+      },
     );
     mocks.createClient.mockReturnValue(mock.client);
 
@@ -106,10 +115,16 @@ describe("conversations API route", () => {
       {
         households: { data: [household], error: null },
         household_conversations: { data: conversationRow, error: null },
-        "rpc:get_household_member_directory": { data: [directoryRow], error: null },
+        "rpc:get_household_member_directory": {
+          data: [directoryRow],
+          error: null,
+        },
         household_messages: { data: [messageRow], error: null },
       },
-      { data: { user: { id: userId, email: "jamie@example.com" } }, error: null },
+      {
+        data: { user: { id: userId, email: "jamie@example.com" } },
+        error: null,
+      },
     );
     mocks.createClient.mockReturnValue(mock.client);
 
@@ -161,7 +176,10 @@ describe("conversations API route", () => {
       {
         households: { data: [household], error: null },
         household_conversations: { data: conversationRow, error: null },
-        "rpc:get_household_member_directory": { data: [directoryRow], error: null },
+        "rpc:get_household_member_directory": {
+          data: [directoryRow],
+          error: null,
+        },
         household_messages: { data: null, error: { message: "boom" } },
       },
       { data: { user: { id: userId } }, error: null },

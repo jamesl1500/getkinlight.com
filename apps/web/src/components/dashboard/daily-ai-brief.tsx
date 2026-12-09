@@ -2,7 +2,8 @@
 
 import { OPEN_KINLIGHT_AI_EVENT } from "@/components/ai/ai-assistant-modal";
 import { createBrowserApiClient } from "@/lib/api/client";
-import { type AiDailyBrief } from "@getkinlight.com/shared";
+import { KinlightApiError, type AiDailyBrief } from "@getkinlight.com/shared";
+import Link from "next/link";
 import { ArrowRight, RefreshCw, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import styles from "@/app/(authenticated)/dashboard/dashboard.module.scss";
@@ -35,6 +36,10 @@ export function DailyAiBrief({ householdId }: { householdId: string }) {
   const [brief, setBrief] = useState<AiDailyBrief | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+  // Set when the plan asks the family to request a brief, or the month's
+  // AI requests are used up.
+  const [planNote, setPlanNote] = useState("");
+  const [upgradeNeeded, setUpgradeNeeded] = useState(false);
 
   useEffect(() => {
     let isCurrent = true;
@@ -43,7 +48,10 @@ export function DailyAiBrief({ householdId }: { householdId: string }) {
         if (isCurrent) setBrief(data);
       })
       .catch((reason) => {
-        if (isCurrent)
+        if (!isCurrent) return;
+        if (reason instanceof KinlightApiError && reason.code === "PLAN_LIMIT")
+          setPlanNote(reason.message);
+        else
           setError(
             reason instanceof Error
               ? reason.message
@@ -63,7 +71,13 @@ export function DailyAiBrief({ householdId }: { householdId: string }) {
     setError("");
     try {
       setBrief(await fetchBrief(householdId, true));
+      setPlanNote("");
     } catch (reason) {
+      if (reason instanceof KinlightApiError && reason.code === "PLAN_LIMIT") {
+        setPlanNote(reason.message);
+        setUpgradeNeeded(true);
+        return;
+      }
       setError(
         reason instanceof Error
           ? reason.message
@@ -117,6 +131,18 @@ export function DailyAiBrief({ householdId }: { householdId: string }) {
           <span />
           <span />
           <p>Reviewing your family space...</p>
+        </div>
+      )}
+      {planNote && !brief && !isLoading && (
+        <div className={styles.briefError}>
+          <p>{planNote}</p>
+          {upgradeNeeded ? (
+            <Link href="/settings/billing">See Family Plus</Link>
+          ) : (
+            <button type="button" onClick={refresh}>
+              Make today&rsquo;s brief
+            </button>
+          )}
         </div>
       )}
       {error && !brief && (

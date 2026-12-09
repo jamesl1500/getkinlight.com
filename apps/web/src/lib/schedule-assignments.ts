@@ -1,4 +1,7 @@
-import { ScheduleTaskAssignmentSchema, type ScheduleTaskAssignment } from "@getkinlight.com/shared";
+import {
+  ScheduleTaskAssignmentSchema,
+  type ScheduleTaskAssignment,
+} from "@getkinlight.com/shared";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 type AssignmentRow = {
@@ -34,7 +37,9 @@ export async function getScheduleAssignments(
 
   const { data, error } = await client
     .from("schedule_task_assignments")
-    .select("id, household_id, resource_type, resource_id, assigned_to, claimed_at")
+    .select(
+      "id, household_id, resource_type, resource_id, assigned_to, claimed_at",
+    )
     .in("household_id", householdIds);
   if (error) throw error;
 

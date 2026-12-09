@@ -166,7 +166,11 @@ export default function TabLayout() {
 
 const styles = StyleSheet.create({
   tabBarGlass: {
-    ...StyleSheet.absoluteFillObject,
+    position: "absolute",
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
     borderRadius: Radius.pill,
     overflow: "hidden",
   },

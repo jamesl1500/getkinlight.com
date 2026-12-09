@@ -8,12 +8,7 @@ type SupplyRow = {
   name: string;
   quantity: string | null;
   category:
-    | "medication"
-    | "diapers"
-    | "groceries"
-    | "hygiene"
-    | "general"
-    | "other";
+    "medication" | "diapers" | "groceries" | "hygiene" | "general" | "other";
   is_checked: boolean;
   checked_by: string | null;
   checked_at: string | null;

@@ -13,6 +13,7 @@ export * from "./schemas/care";
 export * from "./schemas/dashboard";
 export * from "./schemas/family";
 export * from "./schemas/ai";
+export * from "./schemas/billing";
 export * from "./schemas/notifications";
 export * from "./schemas/conversations";
 export * from "./schemas/schedule-assignment";

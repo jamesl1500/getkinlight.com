@@ -17,9 +17,7 @@ test("a household member can claim and unclaim a schedule task", async ({
   await page.getByLabel("Title").fill(title);
   await page.getByRole("button", { name: "Add to calendar" }).click();
 
-  await page
-    .getByRole("button", { name: `View ${title} details` })
-    .click();
+  await page.getByRole("button", { name: `View ${title} details` }).click();
 
   await expect(page.getByText("Unclaimed")).toBeVisible();
   await page.getByRole("button", { name: "Claim this task" }).click();
@@ -30,5 +28,7 @@ test("a household member can claim and unclaim a schedule task", async ({
 
   await unclaimButton.click();
   await expect(page.getByText("Unclaimed")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Claim this task" })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Claim this task" }),
+  ).toBeVisible();
 });

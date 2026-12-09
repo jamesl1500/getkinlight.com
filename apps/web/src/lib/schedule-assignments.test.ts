@@ -62,10 +62,16 @@ describe("getScheduleAssignments", () => {
       },
     });
 
-    const result = await getScheduleAssignments([householdId], mock.client as never);
+    const result = await getScheduleAssignments(
+      [householdId],
+      mock.client as never,
+    );
 
     expect(result).toEqual([
-      expect.objectContaining({ assignedTo: otherUserId, assignedToName: "robin" }),
+      expect.objectContaining({
+        assignedTo: otherUserId,
+        assignedToName: "robin",
+      }),
       expect.objectContaining({ assignedTo: null, assignedToName: null }),
     ]);
   });
@@ -88,7 +94,10 @@ describe("getScheduleAssignments", () => {
       profiles: { data: [], error: null },
     });
 
-    const result = await getScheduleAssignments([householdId], mock.client as never);
+    const result = await getScheduleAssignments(
+      [householdId],
+      mock.client as never,
+    );
     expect(result[0]?.assignedToName).toBeNull();
   });
 
@@ -120,7 +129,10 @@ describe("getScheduleAssignments", () => {
       },
     });
 
-    const result = await getScheduleAssignments([householdId], mock.client as never);
+    const result = await getScheduleAssignments(
+      [householdId],
+      mock.client as never,
+    );
     expect(result[0]?.assignedToName).toBeNull();
   });
 });
@@ -133,7 +145,10 @@ describe("getAssignableMembersByHousehold", () => {
       userId,
       mock.client as never,
     );
-    expect(result).toEqual({ canAssignByHousehold: {}, membersByHousehold: {} });
+    expect(result).toEqual({
+      canAssignByHousehold: {},
+      membersByHousehold: {},
+    });
   });
 
   it("throws when the membership query fails", async () => {
@@ -141,7 +156,11 @@ describe("getAssignableMembersByHousehold", () => {
       household_members: { data: null, error: new Error("boom") },
     });
     await expect(
-      getAssignableMembersByHousehold([{ id: householdId }], userId, mock.client as never),
+      getAssignableMembersByHousehold(
+        [{ id: householdId }],
+        userId,
+        mock.client as never,
+      ),
     ).rejects.toThrow("boom");
   });
 
@@ -224,7 +243,10 @@ describe("getAssignableMembersByHousehold", () => {
     expect(result.membersByHousehold[householdId]).toEqual([
       { userId: otherUserId, displayName: "robin" },
       { userId, displayName: "jamie@example.com" },
-      { userId: "00000000-0000-4000-8000-000000000003", displayName: "Household member" },
+      {
+        userId: "00000000-0000-4000-8000-000000000003",
+        displayName: "Household member",
+      },
     ]);
   });
 });

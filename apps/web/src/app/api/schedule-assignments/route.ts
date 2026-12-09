@@ -80,7 +80,9 @@ export async function GET(request: Request) {
 
   let query = supabase
     .from("schedule_task_assignments")
-    .select("id, household_id, resource_type, resource_id, assigned_to, claimed_at");
+    .select(
+      "id, household_id, resource_type, resource_id, assigned_to, claimed_at",
+    );
   if (householdId) query = query.eq("household_id", householdId);
   const { data, error } = await query;
   if (error) {
@@ -164,8 +166,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const assignedTo =
-      input.action === "assign" ? input.assigneeId! : userId;
+    const assignedTo = input.action === "assign" ? input.assigneeId! : userId;
     const now = new Date().toISOString();
     const { data, error } = await supabase
       .from("schedule_task_assignments")
@@ -180,7 +181,9 @@ export async function POST(request: Request) {
         },
         { onConflict: "household_id,resource_type,resource_id" },
       )
-      .select("id, household_id, resource_type, resource_id, assigned_to, claimed_at")
+      .select(
+        "id, household_id, resource_type, resource_id, assigned_to, claimed_at",
+      )
       .single();
 
     if (error) {

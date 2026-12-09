@@ -2,7 +2,25 @@ import { createServerClient } from "@supabase/ssr";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
+// Only the versioned, rate-limited API is public. The unversioned handlers are
+// internal building blocks for /api/v1, except these two.
+const PUBLIC_UNVERSIONED_API = new Set(["/api/health", "/api/stripe/webhook"]);
+
 export default async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  if (pathname.startsWith("/api/")) {
+    if (
+      pathname.startsWith("/api/v1/") ||
+      PUBLIC_UNVERSIONED_API.has(pathname)
+    ) {
+      return NextResponse.next();
+    }
+    return NextResponse.json(
+      { ok: false, message: "Not found." },
+      { status: 404 },
+    );
+  }
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
@@ -36,6 +54,7 @@ export default async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    "/api/:path*",
     "/assistant/:path*",
     "/auth/:path*",
     "/calendar/:path*",
@@ -44,5 +63,7 @@ export const config = {
     "/dashboard/:path*",
     "/family/:path*",
     "/settings/:path*",
+    "/supply/:path*",
+    "/tasks/:path*",
   ],
 };

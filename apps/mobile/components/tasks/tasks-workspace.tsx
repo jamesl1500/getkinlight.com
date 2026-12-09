@@ -140,7 +140,11 @@ export function TasksWorkspace() {
   }
 
   const sections = [
-    { id: UNCLAIMED, label: "Unclaimed", items: items.filter((item) => !item.assignedTo) },
+    {
+      id: UNCLAIMED,
+      label: "Unclaimed",
+      items: items.filter((item) => !item.assignedTo),
+    },
     ...board.members.map((member) => ({
       id: member.userId,
       label:
@@ -206,7 +210,10 @@ export function TasksWorkspace() {
                   style={[
                     styles.card,
                     Shadow,
-                    { backgroundColor: colors.glass, borderColor: colors.glassBorder },
+                    {
+                      backgroundColor: colors.glass,
+                      borderColor: colors.glassBorder,
+                    },
                   ]}
                 >
                   <Text style={[styles.cardKind, { color: colors.accent }]}>
@@ -264,7 +271,9 @@ export function TasksWorkspace() {
                       })}
                     </ScrollView>
                   ) : (
-                    <Text style={[styles.readOnly, { color: colors.textMuted }]}>
+                    <Text
+                      style={[styles.readOnly, { color: colors.textMuted }]}
+                    >
                       Assigned by a household owner or caregiver
                     </Text>
                   )}

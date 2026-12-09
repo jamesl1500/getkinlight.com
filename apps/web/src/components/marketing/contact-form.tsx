@@ -2,47 +2,75 @@
 
 import { useId, useState } from "react";
 
+import { SUPPORT_EMAIL } from "@/lib/site";
 import styles from "@/styles/pages/marketing/marketing.module.scss";
-
-const SUPPORT_EMAIL = "support@getkinlight.com";
 
 const topics = [
   "General question",
   "Getting my family set up",
-  "Privacy & data",
-  "Billing & plans",
-  "Feedback or a feature idea",
-  "Something isn't working",
+  "Privacy and data",
+  "Billing and plans",
+  "Accessibility",
+  "Feedback or an idea",
+  "Something is not working",
 ];
+
+type Status = { kind: "idle" | "sending" | "sent" | "error"; message: string };
 
 export function ContactForm() {
   const nameId = useId();
   const emailId = useId();
   const topicId = useId();
   const messageId = useId();
+  const messageHintId = useId();
+  const [status, setStatus] = useState<Status>({ kind: "idle", message: "" });
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [topic, setTopic] = useState(topics[0]);
-  const [message, setMessage] = useState("");
-  const [sent, setSent] = useState(false);
-
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    setStatus({ kind: "sending", message: "" });
+    try {
+      const response = await fetch("/api/v1/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: String(form.get("name") ?? "").trim(),
+          email: String(form.get("email") ?? "").trim(),
+          topic: String(form.get("topic") ?? topics[0]),
+          message: String(form.get("message") ?? "").trim(),
+          website: String(form.get("website") ?? ""),
+        }),
+      });
+      const payload = (await response.json().catch(() => ({}))) as {
+        message?: string;
+      };
+      setStatus({
+        kind: response.ok ? "sent" : "error",
+        message:
+          payload.message ??
+          (response.ok
+            ? "Thank you. We will reply by email."
+            : "Something went wrong. Please try again."),
+      });
+    } catch {
+      setStatus({
+        kind: "error",
+        message:
+          "We could not reach Kinlight. Check your connection and try again.",
+      });
+    }
+  }
 
-    const subject = `Kinlight — ${topic}`;
-    const body = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Topic: ${topic}`,
-      "",
-      message,
-    ].join("\n");
-
-    window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
-      subject,
-    )}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+  if (status.kind === "sent") {
+    return (
+      <div className={`${styles.card} ${styles.form}`} role="status">
+        <h2 className={styles.cardTitle}>Message sent</h2>
+        <p className={styles.formStatus}>{status.message}</p>
+        <p className={styles.formNote}>
+          We usually reply within two working days.
+        </p>
+      </div>
+    );
   }
 
   return (
@@ -56,32 +84,25 @@ export function ContactForm() {
             type="text"
             autoComplete="name"
             required
-            value={name}
-            onChange={(event) => setName(event.target.value)}
+            maxLength={120}
           />
         </div>
         <div className={styles.field}>
-          <label htmlFor={emailId}>Email</label>
+          <label htmlFor={emailId}>Your email address</label>
           <input
             id={emailId}
             name="email"
             type="email"
             autoComplete="email"
+            inputMode="email"
             required
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
           />
         </div>
       </div>
 
       <div className={styles.field}>
-        <label htmlFor={topicId}>What&rsquo;s this about?</label>
-        <select
-          id={topicId}
-          name="topic"
-          value={topic}
-          onChange={(event) => setTopic(event.target.value)}
-        >
+        <label htmlFor={topicId}>What is it about?</label>
+        <select id={topicId} name="topic" defaultValue={topics[0]}>
           {topics.map((option) => (
             <option key={option} value={option}>
               {option}
@@ -91,33 +112,45 @@ export function ContactForm() {
       </div>
 
       <div className={styles.field}>
-        <label htmlFor={messageId}>Message</label>
+        <label htmlFor={messageId}>Your message</label>
+        <p id={messageHintId} className={styles.formNote}>
+          Please do not include medical details. We only need enough to help.
+        </p>
         <textarea
           id={messageId}
           name="message"
           required
-          value={message}
-          onChange={(event) => setMessage(event.target.value)}
-          placeholder="Tell us what you need. The more detail, the better we can help."
+          minLength={10}
+          maxLength={5000}
+          aria-describedby={messageHintId}
         />
       </div>
 
-      <button type="submit" className={styles.btnPrimary}>
-        Compose email
-      </button>
+      <div className={styles.trap} aria-hidden="true">
+        <label>
+          Leave this empty
+          <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
 
-      {sent ? (
-        <p className={styles.formStatus} role="status">
-          Your email app should have opened with everything filled in. If it
-          didn&rsquo;t, write to us directly at {SUPPORT_EMAIL}.
-        </p>
-      ) : (
-        <p className={styles.formNote}>
-          This opens a pre-filled message in your own email app — nothing is
-          sent until you press send there. Prefer to write directly? Email{" "}
+      {status.kind === "error" && (
+        <p className={styles.formError} role="alert">
+          {status.message} You can also email{" "}
           <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
         </p>
       )}
+
+      <button
+        type="submit"
+        className={styles.btnPrimary}
+        disabled={status.kind === "sending"}
+      >
+        {status.kind === "sending" ? "Sending…" : "Send message"}
+      </button>
+      <p className={styles.formNote}>
+        Prefer email? Write to{" "}
+        <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+      </p>
     </form>
   );
 }

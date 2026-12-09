@@ -1,29 +1,42 @@
-import type { Metadata } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Atkinson_Hyperlegible_Next } from "next/font/google";
 import "./globals.scss";
-import styles from "../styles/ui.module.scss";
 
 import { ObservabilityProvider } from "@/components/observability/observability-provider";
-import { SiteFooter } from "@/components/site/site-footer";
-import { SiteHeader } from "@/components/site/site-header";
+import { displayPreferencesScript } from "@/lib/display-preferences";
+import {
+  isProductionDeployment,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/site";
 
-const headline = Fraunces({
-  variable: "--font-headline",
-  subsets: ["latin"],
-});
-
-const body = Manrope({
+// Designed by the Braille Institute to keep letter shapes distinct for readers
+// with low vision. It is used for headings too.
+const font = Atkinson_Hyperlegible_Next({
   variable: "--font-body",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Kinlight",
-    template: "%s | Kinlight",
+    default: `${SITE_NAME}: family care, shared simply`,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "A calm, connected family space for care updates, shared routines, and everyday support.",
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  // Staging and preview deployments must never be indexed.
+  ...(isProductionDeployment()
+    ? {}
+    : { robots: { index: false, follow: false } }),
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({
@@ -34,13 +47,21 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${headline.variable} ${body.variable} h-full antialiased`}
+      className={font.variable}
+      // The script below sets display attributes before React hydrates.
+      suppressHydrationWarning
     >
-      <body className={`${styles.body} min-h-full`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: displayPreferencesScript }}
+        />
+      </head>
+      <body>
+        <a href="#main" className="skip-link">
+          Skip to main content
+        </a>
         <ObservabilityProvider />
-        <SiteHeader />
         {children}
-        <SiteFooter />
       </body>
     </html>
   );

@@ -101,13 +101,13 @@ export function TasksBoard({ data }: { data: TaskBoardData }) {
 
   if (!household) {
     return (
-      <main className={styles.emptyPage}>
+      <div className={styles.emptyPage}>
         <span>
           <ListChecks size={28} aria-hidden />
         </span>
         <h1>No household yet</h1>
         <p>Create or join a household to start assigning family tasks.</p>
-      </main>
+      </div>
     );
   }
 
@@ -132,17 +132,16 @@ export function TasksBoard({ data }: { data: TaskBoardData }) {
   ];
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <header className={styles.pageHeader}>
         <div>
           <p>Family tasks</p>
           <h1>Tasks</h1>
           <span>
-            Everything claimable across the next few weeks for {household.name}
-            .
+            Things that need doing in the next few weeks for {household.name}.
+            Choose one to say you will do it.
           </span>
         </div>
-        <ListChecks size={22} aria-hidden />
       </header>
 
       {error && (
@@ -174,7 +173,9 @@ export function TasksBoard({ data }: { data: TaskBoardData }) {
                   return (
                     <article key={item.id} className={styles.card}>
                       <div className={styles.cardHeading}>
-                        <span data-kind={item.kind}>{kindLabels[item.kind]}</span>
+                        <span data-kind={item.kind}>
+                          {kindLabels[item.kind]}
+                        </span>
                         <h3>{item.title}</h3>
                       </div>
                       <div className={styles.cardMeta}>
@@ -226,6 +227,6 @@ export function TasksBoard({ data }: { data: TaskBoardData }) {
           </section>
         ))}
       </div>
-    </main>
+    </div>
   );
 }

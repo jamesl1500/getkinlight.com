@@ -1,6 +1,8 @@
 "use client";
 
 import { createBrowserApiClient } from "@/lib/api/client";
+import { readAttribution } from "@/lib/attribution";
+import { captureAnalyticsEvent } from "@/lib/observability";
 import {
   AuthRequestSchema,
   createKinlightClient,
@@ -142,6 +144,12 @@ export function AuthForm({
       }
 
       if (mode === "sign-up") {
+        const { utm_source, utm_campaign, from } = readAttribution();
+        captureAnalyticsEvent("signup_completed", {
+          ...(utm_source ? { utm_source } : {}),
+          ...(utm_campaign ? { utm_campaign } : {}),
+          ...(from ? { from } : {}),
+        });
         if (responseData.session) {
           router.push(
             `/auth/onboarding?next=${encodeURIComponent(redirectTo)}`,
@@ -210,12 +218,17 @@ export function AuthForm({
       </form>
 
       {message && (
-        <p className={`${styles.message} ${styles.messageSuccess}`}>
+        <p
+          className={`${styles.message} ${styles.messageSuccess}`}
+          role="status"
+        >
           {message}
         </p>
       )}
       {error && (
-        <p className={`${styles.message} ${styles.messageError}`}>{error}</p>
+        <p className={`${styles.message} ${styles.messageError}`} role="alert">
+          {error}
+        </p>
       )}
 
       <div className={styles.links}>

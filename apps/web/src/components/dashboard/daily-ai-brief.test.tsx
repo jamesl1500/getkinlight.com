@@ -10,6 +10,16 @@ vi.mock("@getkinlight.com/shared", async (importOriginal) => ({
   createKinlightClient: () => ({ auth: { getSession: mocks.getSession } }),
 }));
 
+vi.mock("next/link", () => ({
+  default: ({
+    href,
+    children,
+  }: {
+    href: string;
+    children: React.ReactNode;
+  }) => <a href={href}>{children}</a>,
+}));
+
 import { DailyAiBrief } from "./daily-ai-brief";
 
 const householdId = "10000000-0000-4000-8000-000000000001";
@@ -155,6 +165,32 @@ describe("DailyAiBrief", () => {
     expect(await screen.findByText("Good morning")).toBeInTheDocument();
     expect(screen.queryByText("Today’s priorities")).not.toBeInTheDocument();
     expect(screen.queryByText("Confirm transport")).not.toBeInTheDocument();
+  });
+
+  it("waits to be asked on the free plan, then points to Family Plus when requests run out", async () => {
+    const planLimit = (message: string) =>
+      new Response(JSON.stringify({ ok: false, message }), { status: 402 });
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        planLimit("Ask for today's brief when you want it."),
+      )
+      .mockResolvedValueOnce(planLimit("You have used this month's requests."));
+
+    render(<DailyAiBrief householdId={householdId} />);
+    expect(
+      await screen.findByText("Ask for today's brief when you want it."),
+    ).toBeInTheDocument();
+    expect(fetch).toHaveBeenCalledTimes(1);
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Make today’s brief" }),
+    );
+    expect(
+      await screen.findByText("You have used this month's requests."),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "See Family Plus" }),
+    ).toHaveAttribute("href", "/settings/billing");
   });
 
   it("shows a network error message when the fetch rejects", async () => {

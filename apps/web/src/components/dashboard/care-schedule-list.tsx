@@ -51,7 +51,6 @@ export function CareScheduleList({
             className={styles.itemCopy}
             onClick={() => onSelect?.(item)}
             disabled={!onSelect}
-            aria-label={onSelect ? `View ${item.title} details` : undefined}
           >
             <div className={styles.itemHeading}>
               <h3>{item.title}</h3>

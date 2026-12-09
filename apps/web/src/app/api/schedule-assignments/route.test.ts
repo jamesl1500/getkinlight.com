@@ -83,7 +83,9 @@ describe("schedule-assignments API route", () => {
 
     it("returns an error when assignments cannot be loaded", async () => {
       const mock = createSupabaseMock(
-        { schedule_task_assignments: { data: null, error: { message: "boom" } } },
+        {
+          schedule_task_assignments: { data: null, error: { message: "boom" } },
+        },
         { data: { user: { id: userId } }, error: null },
       );
       mocks.createClient.mockReturnValue(mock.client);

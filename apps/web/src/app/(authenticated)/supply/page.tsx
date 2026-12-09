@@ -11,5 +11,7 @@ export default async function SupplyPage({
 }) {
   const { household } = await searchParams;
   const data = await getSupplyWorkspaceData(household);
-  return <SupplyWorkspace key={data.selectedHousehold?.id ?? "none"} data={data} />;
+  return (
+    <SupplyWorkspace key={data.selectedHousehold?.id ?? "none"} data={data} />
+  );
 }

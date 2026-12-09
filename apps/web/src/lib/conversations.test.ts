@@ -217,7 +217,10 @@ describe("getConversationWorkspaceData", () => {
         },
         household_messages: { data: [], error: null },
       },
-      { data: { user: { id: userId, email: "jamie@example.com" } }, error: null },
+      {
+        data: { user: { id: userId, email: "jamie@example.com" } },
+        error: null,
+      },
     );
     mocks.createClient.mockResolvedValue(client);
 

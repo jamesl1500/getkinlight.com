@@ -9,30 +9,28 @@
 
 .eyebrow {
   margin: 0 0 0.35rem;
-  color: #187170;
-  font-size: 0.7rem;
+  color: var(--primary);
+  font-size: 0.875rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .pageHeader h1,
 .sectionHeading h2 {
   margin: 0;
-  color: #15384e;
-  font-family: var(--font-headline), Georgia, serif;
+  color: var(--ink);
+  font-family: var(--font-body), Georgia, serif;
   letter-spacing: 0;
 }
 
 .pageHeader h1 {
   font-size: clamp(2rem, 4vw, 3.2rem);
-  font-weight: 620;
+  font-weight: 800;
 }
 
 .pageHeader > p:last-child,
 .sectionHeading p:last-child {
   margin: 0.55rem 0 0;
-  color: #647c8d;
+  color: var(--ink-soft);
   line-height: 1.6;
 }
 
@@ -43,9 +41,12 @@
   gap: clamp(1.5rem, 4vw, 3.5rem);
 }
 
-.settingsNav {
+.settingsNav ul {
   display: grid;
   gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .settingsNavItem {
@@ -55,9 +56,15 @@
   gap: 0.65rem;
   min-height: 3.65rem;
   padding: 0.65rem 0.75rem;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  color: #60798a;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--line-strong);
+  }
 }
 
 .settingsNavItem span {
@@ -68,36 +75,31 @@
 
 .settingsNavItem strong {
   color: inherit;
-  font-size: 0.85rem;
+  font-size: 1rem;
 }
 
 .settingsNavItem small {
   overflow: hidden;
-  color: #8295a2;
-  font-size: 0.66rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .settingsNavItemActive {
-  color: #0f6665;
-  border-color: rgba(255, 255, 255, 0.88);
-  background: rgba(255, 255, 255, 0.62);
-  box-shadow:
-    0 10px 28px rgba(24, 70, 87, 0.07),
-    inset 0 1px 0 #fff;
+  color: var(--primary-strong);
+  border-color: var(--primary);
+  background: var(--primary-tint);
+  box-shadow: inset 4px 0 0 var(--primary);
 }
 
 .settingsContent {
   min-width: 0;
   padding: clamp(1.25rem, 3vw, 2rem);
-  border: 1px solid rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.48);
-  box-shadow:
-    0 22px 55px rgba(25, 69, 84, 0.08),
-    inset 0 1px 0 #fff;
-  backdrop-filter: blur(20px);
+  background: var(--surface);
+  box-shadow: none;
 }
 
 .sectionStack {
@@ -122,8 +124,8 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 8px;
-  color: #0f6a69;
-  background: #e2f1ee;
+  color: var(--primary-strong);
+  background: var(--primary-tint);
 }
 
 .profileSummary {
@@ -131,7 +133,7 @@
   align-items: center;
   gap: 0.9rem;
   padding: 1rem 0;
-  border-block: 1px solid rgba(83, 120, 135, 0.14);
+  border-block: 1px solid var(--line);
 }
 
 .largeAvatar {
@@ -140,8 +142,8 @@
   width: 3.6rem;
   height: 3.6rem;
   border-radius: 50%;
-  color: #fff;
-  background: #176f70;
+  color: var(--on-primary);
+  background: var(--primary);
   font-weight: 800;
 }
 
@@ -151,18 +153,18 @@
 }
 
 .profileSummary strong {
-  color: #173b50;
+  color: var(--ink);
 }
 
 .profileSummary span:last-child {
-  color: #738897;
-  font-size: 0.78rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
 }
 
 .detailList {
   display: grid;
   margin: 0;
-  border-block: 1px solid rgba(83, 120, 135, 0.14);
+  border-block: 1px solid var(--line);
 }
 
 .detailList div {
@@ -170,20 +172,20 @@
   grid-template-columns: minmax(8rem, 0.8fr) minmax(0, 1.2fr);
   gap: 1rem;
   padding: 0.9rem 0;
-  border-bottom: 1px solid rgba(83, 120, 135, 0.1);
+  border-bottom: 1px solid var(--line);
 }
 
 .detailList div:last-child {
   border-bottom: 0;
 }
 .detailList dt {
-  color: #718795;
-  font-size: 0.75rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
 }
 .detailList dd {
   margin: 0;
-  color: #24495c;
-  font-size: 0.78rem;
+  color: var(--ink);
+  font-size: 0.875rem;
   font-weight: 700;
   overflow-wrap: anywhere;
 }
@@ -191,16 +193,16 @@
 .subsectionHeading h3,
 .householdTitle h3 {
   margin: 0;
-  color: #193d51;
-  font-family: var(--font-headline), Georgia, serif;
+  color: var(--ink);
+  font-family: var(--font-body), Georgia, serif;
   letter-spacing: 0;
 }
 
 .subsectionHeading p,
 .householdTitle p {
   margin: 0.3rem 0 0;
-  color: #778b98;
-  font-size: 0.75rem;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
   line-height: 1.5;
 }
 
@@ -215,9 +217,9 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem;
-  border: 1px solid rgba(83, 120, 135, 0.15);
+  border: 1px solid var(--line);
   border-radius: 7px;
-  background: rgba(255, 255, 255, 0.42);
+  background: var(--surface);
 }
 
 .householdTitle {
@@ -231,15 +233,15 @@
   width: 2.4rem;
   height: 2.4rem;
   border-radius: 7px;
-  color: #176b69;
-  background: #e5f1ee;
+  color: var(--primary);
+  background: var(--primary-tint);
 }
 .householdFacts {
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  color: #5d7888;
-  font-size: 0.7rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
   font-weight: 700;
   text-transform: capitalize;
 }
@@ -252,7 +254,7 @@
 .emptyState {
   margin: 0;
   padding: 1.25rem;
-  color: #718795;
+  color: var(--ink-soft);
   text-align: center;
 }
 
@@ -262,9 +264,9 @@
   align-items: start;
   gap: 0.7rem;
   padding: 0.9rem;
-  border-left: 3px solid #5d9f9a;
-  color: #23615f;
-  background: rgba(218, 239, 235, 0.5);
+  border-left: 3px solid var(--primary);
+  color: var(--primary);
+  background: var(--primary-tint);
 }
 
 .infoNote p {
@@ -273,11 +275,11 @@
   margin: 0;
 }
 .infoNote strong {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
 }
 .infoNote span {
-  color: #64817e;
-  font-size: 0.7rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
@@ -295,33 +297,33 @@
 .settingsForm label {
   display: grid;
   gap: 0.45rem;
-  color: #274b5e;
-  font-size: 0.78rem;
+  color: var(--ink);
+  font-size: 1rem;
   font-weight: 700;
 }
 
 .settingsForm input,
 .settingsForm select {
   width: 100%;
-  min-height: 2.85rem;
-  border: 1px solid rgba(72, 108, 124, 0.22);
+  min-height: 3rem;
+  border: 2px solid var(--line-strong);
   border-radius: 6px;
   padding: 0.7rem 0.8rem;
-  color: #173b50;
-  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  background: var(--surface);
   font: inherit;
   font-weight: 500;
 }
 
 .settingsForm input:focus,
 .settingsForm select:focus {
-  border-color: #3d8c89;
-  outline: 2px solid rgba(61, 140, 137, 0.14);
+  border-color: var(--primary);
+  outline: 2px solid var(--line);
 }
 
 .settingsForm label small {
-  color: #7a8e9c;
-  font-size: 0.68rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.5;
 }
@@ -331,14 +333,18 @@
   align-items: start;
   gap: 0.7rem;
   padding: 0.85rem 0;
-  border-block: 1px solid rgba(83, 120, 135, 0.12);
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
 }
 
+.settingsForm .checkboxField input,
 .checkboxField input {
-  width: 1rem;
-  height: 1rem;
-  margin-top: 0.15rem;
-  accent-color: #126b69;
+  width: 1.4rem;
+  height: 1.4rem;
+  min-height: 0;
+  margin: 0.05rem 0 0;
+  padding: 0;
+  accent-color: var(--primary-strong);
 }
 .checkboxField > span {
   display: grid;
@@ -355,7 +361,7 @@
 }
 
 .formActions button {
-  min-height: 2.7rem;
+  min-height: var(--tap);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -363,10 +369,10 @@
   border: 0;
   border-radius: 7px;
   padding: 0.65rem 1rem;
-  color: #fff;
-  background: #126b69;
+  color: var(--on-primary);
+  background: var(--primary-strong);
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 750;
   cursor: pointer;
 }
@@ -382,23 +388,23 @@
   align-items: center;
   gap: 0.35rem;
   margin: 0 auto 0 0;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
 }
 
 .successMessage {
-  color: #246d56;
+  color: var(--primary);
 }
 .errorMessage {
-  color: #a24242;
+  color: var(--danger);
 }
 
 .dangerZone {
   display: grid;
   gap: 1rem;
   padding: 1rem;
-  border: 1px solid rgba(162, 66, 66, 0.28);
+  border: 1px solid var(--danger);
   border-radius: 7px;
-  background: rgba(255, 245, 244, 0.68);
+  background: var(--surface);
 }
 
 .dangerZone h3,
@@ -407,38 +413,38 @@
 }
 
 .dangerZone h3 {
-  color: #7f3030;
-  font-family: var(--font-headline), Georgia, serif;
+  color: var(--danger);
+  font-family: var(--font-body), Georgia, serif;
   letter-spacing: 0;
 }
 
 .dangerZone p {
   margin-top: 0.3rem;
-  color: #765f61;
-  font-size: 0.75rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
   line-height: 1.55;
 }
 
 .dangerZone label {
   display: grid;
   gap: 0.4rem;
-  color: #663f42;
-  font-size: 0.75rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
   font-weight: 700;
 }
 
 .dangerZone input {
-  min-height: 2.7rem;
-  border: 1px solid rgba(162, 66, 66, 0.3);
+  min-height: 3rem;
+  border: 1px solid var(--danger);
   border-radius: 6px;
   padding: 0.65rem 0.75rem;
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--surface);
   font: inherit;
 }
 
 .dangerZone button {
   width: fit-content;
-  min-height: 2.7rem;
+  min-height: var(--tap);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -446,10 +452,10 @@
   border: 0;
   border-radius: 7px;
   padding: 0.65rem 0.9rem;
-  color: #fff;
-  background: #a24242;
+  color: var(--on-primary);
+  background: var(--danger);
   font: inherit;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 750;
   cursor: pointer;
 }
@@ -464,24 +470,15 @@
     grid-template-columns: 1fr;
   }
 
-  .settingsNav {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .settingsNavItem {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
+  // Two columns of large buttons instead of a row that runs off screen.
+  .settingsNav ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
   }
 }
 
 @media (max-width: 560px) {
   .pageHeader h1 {
     font-size: 2rem;
-  }
-  .settingsNav {
-    overflow-x: auto;
-    grid-template-columns: repeat(4, minmax(5.5rem, 1fr));
   }
   .settingsNavItem small {
     display: none;
@@ -510,5 +507,19 @@
   }
   .formActions button {
     width: 100%;
+  }
+}
+
+.choiceGroup {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  border: 0;
+  padding: 0;
+
+  legend {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 800;
   }
 }

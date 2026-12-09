@@ -18,13 +18,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { KinlightScreen } from "@/components/kinlight-screen";
-import {
-  Colors,
-  Radius,
-  Shadow,
-  Spacing,
-  Type,
-} from "@/constants/theme";
+import { Colors, Radius, Shadow, Spacing, Type } from "@/constants/theme";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { createMobileApiClient } from "@/lib/api";
 import { getSupabaseClient } from "@/lib/supabase";
@@ -89,9 +83,7 @@ export function SupplyWorkspace() {
   const [workspace, setWorkspace] = useState<SupplyListResponse | null>(null);
   const [householdId, setHouseholdId] = useState("");
   const [items, setItems] = useState<SupplyItem[]>([]);
-  const [activeCategory, setActiveCategory] = useState<Category | "all">(
-    "all",
-  );
+  const [activeCategory, setActiveCategory] = useState<Category | "all">("all");
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
@@ -205,7 +197,9 @@ export function SupplyWorkspace() {
 
   async function deleteItem(item: SupplyItem) {
     const previous = items;
-    setItems((current) => current.filter((existing) => existing.id !== item.id));
+    setItems((current) =>
+      current.filter((existing) => existing.id !== item.id),
+    );
     try {
       const result = await createMobileApiClient().supply.remove({
         householdId,
@@ -256,11 +250,14 @@ export function SupplyWorkspace() {
       (item) => activeCategory === "all" || item.category === activeCategory,
     );
   const picked = items.filter((item) => item.isChecked);
-  const categoryCounts = items.reduce<Record<string, number>>((counts, item) => {
-    if (item.isChecked) return counts;
-    counts[item.category] = (counts[item.category] ?? 0) + 1;
-    return counts;
-  }, {});
+  const categoryCounts = items.reduce<Record<string, number>>(
+    (counts, item) => {
+      if (item.isChecked) return counts;
+      counts[item.category] = (counts[item.category] ?? 0) + 1;
+      return counts;
+    },
+    {},
+  );
 
   return (
     <KinlightScreen
@@ -321,14 +318,18 @@ export function SupplyWorkspace() {
                     styles.filterChip,
                     {
                       backgroundColor: selected ? colors.primary : colors.glass,
-                      borderColor: selected ? colors.primary : colors.glassBorder,
+                      borderColor: selected
+                        ? colors.primary
+                        : colors.glassBorder,
                     },
                   ]}
                 >
                   <Text
                     style={[
                       styles.filterText,
-                      { color: selected ? colors.background : colors.textMuted },
+                      {
+                        color: selected ? colors.background : colors.textMuted,
+                      },
                     ]}
                   >
                     {option.label}
@@ -355,7 +356,10 @@ export function SupplyWorkspace() {
               style={[
                 styles.card,
                 Shadow,
-                { backgroundColor: colors.glass, borderColor: colors.glassBorder },
+                {
+                  backgroundColor: colors.glass,
+                  borderColor: colors.glassBorder,
+                },
               ]}
             >
               <Pressable
@@ -380,7 +384,10 @@ export function SupplyWorkspace() {
                       onChangeText={setEditingQuantity}
                       placeholder="Quantity"
                       placeholderTextColor={colors.textMuted}
-                      style={[styles.editInput, { color: colors.text, borderColor: colors.glassBorder }]}
+                      style={[
+                        styles.editInput,
+                        { color: colors.text, borderColor: colors.glassBorder },
+                      ]}
                     />
                     <Pressable onPress={() => void saveQuantity(item)}>
                       <Text style={[styles.saveText, { color: colors.accent }]}>
@@ -408,7 +415,11 @@ export function SupplyWorkspace() {
                 onPress={() => confirmDelete(item)}
                 style={styles.iconButton}
               >
-                <MaterialIcons name="delete-outline" size={18} color={colors.danger} />
+                <MaterialIcons
+                  name="delete-outline"
+                  size={18}
+                  color={colors.danger}
+                />
               </Pressable>
             </View>
           ))}
@@ -436,7 +447,10 @@ export function SupplyWorkspace() {
                     onPress={() => void toggleItem(item)}
                     style={[
                       styles.checkbox,
-                      { borderColor: colors.accent, backgroundColor: colors.accent },
+                      {
+                        borderColor: colors.accent,
+                        backgroundColor: colors.accent,
+                      },
                     ]}
                   />
                   <View style={styles.cardBody}>
@@ -444,7 +458,9 @@ export function SupplyWorkspace() {
                       {item.name}
                     </Text>
                     {item.checkedByName ? (
-                      <Text style={[styles.itemMeta, { color: colors.textMuted }]}>
+                      <Text
+                        style={[styles.itemMeta, { color: colors.textMuted }]}
+                      >
                         Picked up by {item.checkedByName}
                       </Text>
                     ) : null}
@@ -536,7 +552,12 @@ function AddSupplyItemModal({
   }
 
   return (
-    <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
+    <Modal
+      visible={visible}
+      animationType="slide"
+      transparent
+      onRequestClose={onClose}
+    >
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : undefined}
         style={styles.modalBackdrop}
@@ -558,14 +579,20 @@ function AddSupplyItemModal({
               onChangeText={setName}
               placeholder="Item name"
               placeholderTextColor={colors.textMuted}
-              style={[styles.input, { color: colors.text, borderColor: colors.glassBorder }]}
+              style={[
+                styles.input,
+                { color: colors.text, borderColor: colors.glassBorder },
+              ]}
             />
             <TextInput
               value={quantity}
               onChangeText={setQuantity}
               placeholder="Quantity (optional)"
               placeholderTextColor={colors.textMuted}
-              style={[styles.input, { color: colors.text, borderColor: colors.glassBorder }]}
+              style={[
+                styles.input,
+                { color: colors.text, borderColor: colors.glassBorder },
+              ]}
             />
             <ScrollView
               horizontal
@@ -583,15 +610,23 @@ function AddSupplyItemModal({
                     style={[
                       styles.filterChip,
                       {
-                        backgroundColor: selected ? colors.primary : colors.glass,
-                        borderColor: selected ? colors.primary : colors.glassBorder,
+                        backgroundColor: selected
+                          ? colors.primary
+                          : colors.glass,
+                        borderColor: selected
+                          ? colors.primary
+                          : colors.glassBorder,
                       },
                     ]}
                   >
                     <Text
                       style={[
                         styles.filterText,
-                        { color: selected ? colors.background : colors.textMuted },
+                        {
+                          color: selected
+                            ? colors.background
+                            : colors.textMuted,
+                        },
                       ]}
                     >
                       {option.label}
@@ -646,7 +681,9 @@ function AddSupplyItemModal({
               </ScrollView>
             ) : null}
             {error ? (
-              <Text style={[styles.error, { color: colors.danger }]}>{error}</Text>
+              <Text style={[styles.error, { color: colors.danger }]}>
+                {error}
+              </Text>
             ) : null}
             <Pressable
               accessibilityRole="button"
@@ -690,7 +727,11 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.xs,
   },
   filterText: { ...Type.caption, fontWeight: "700" },
-  sectionTitle: { ...Type.heading, marginTop: Spacing.lg, marginBottom: Spacing.xs },
+  sectionTitle: {
+    ...Type.heading,
+    marginTop: Spacing.lg,
+    marginBottom: Spacing.xs,
+  },
   card: {
     flexDirection: "row",
     alignItems: "center",

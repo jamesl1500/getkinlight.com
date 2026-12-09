@@ -79,7 +79,7 @@ export default async function CalendarPage({
   nextMonth.setUTCMonth(nextMonth.getUTCMonth() + 1);
 
   return (
-    <main className={styles.calendarPage}>
+    <div className={styles.calendarPage}>
       <header className={styles.pageHeader}>
         <div>
           <p className={styles.eyebrow}>Care calendar</p>
@@ -126,6 +126,6 @@ export default async function CalendarPage({
         currentUserId={user?.id ?? ""}
         initialAssignments={assignments}
       />
-    </main>
+    </div>
   );
 }

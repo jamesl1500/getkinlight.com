@@ -1,4 +1,7 @@
-import { GET as legacyGet, POST as legacyPost } from "../../schedule-assignments/route";
+import {
+  GET as legacyGet,
+  POST as legacyPost,
+} from "../../schedule-assignments/route";
 import { withApiV1 } from "@/lib/api/v1";
 
 const policy = {

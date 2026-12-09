@@ -2,8 +2,3 @@
 @use "../styles/base";
 
 @import url("tailwindcss");
-
-body:has(> .authenticatedViewport) > header,
-body:has(> .authenticatedViewport) > footer {
-  display: none;
-}

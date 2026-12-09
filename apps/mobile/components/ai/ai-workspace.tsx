@@ -22,6 +22,7 @@ import {
   Platform,
   Pressable,
   ScrollView,
+  type ScrollViewInstance,
   StyleSheet,
   Text,
   TextInput,
@@ -265,7 +266,7 @@ function AiExperience({
   const [suggestedPrompts, setSuggestedPrompts] = useState(initialPrompts);
   const [busy, setBusy] = useState("");
   const [notice, setNotice] = useState("");
-  const conversation = useRef<ScrollView>(null);
+  const conversation = useRef<ScrollViewInstance>(null);
 
   async function sendMessage(prompt = draft) {
     const content = prompt.trim();

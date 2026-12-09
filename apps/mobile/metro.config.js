@@ -7,8 +7,9 @@ const reactRoot = path.dirname(
   require.resolve("react/package.json", { paths: [__dirname] }),
 );
 
-// The web app uses React 19.2 while Expo 54 requires 19.1. Keep Metro from following
-// a pnpm peer dependency into the web runtime and creating a second hook dispatcher.
+// The web app and Expo can pin different React patch versions. Keep Metro from
+// following a pnpm peer dependency into the web runtime and creating a second
+// hook dispatcher.
 config.resolver.resolveRequest = (context, moduleName, platform) => {
   if (moduleName === "react" || moduleName.startsWith("react/")) {
     const subpath =

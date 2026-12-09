@@ -7,4 +7,11 @@ module.exports = defineConfig([
   {
     ignores: ["dist/*"],
   },
+  {
+    rules: {
+      // Added by eslint-config-expo 58. It flags the load-on-mount effects
+      // these screens use; revisit when they move to a data-fetching library.
+      "react-hooks/set-state-in-effect": "off",
+    },
+  },
 ]);

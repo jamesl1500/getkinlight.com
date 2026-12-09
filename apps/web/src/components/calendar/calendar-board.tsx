@@ -193,7 +193,10 @@ export function CalendarBoard({
           onAssignmentChanged={(assignment) => {
             setAssignments((current) => {
               const next = new Map(current);
-              const key = assignmentKey(selectedItem.kind, selectedItem.sourceId);
+              const key = assignmentKey(
+                selectedItem.kind,
+                selectedItem.sourceId,
+              );
               if (assignment) next.set(key, assignment);
               else next.delete(key);
               return next;
@@ -363,7 +366,9 @@ function ScheduleDetailModal({
             <UserRound size={17} aria-hidden />
             <span>
               <strong>Assigned to</strong>
-              {assignment ? (assignment.assignedToName ?? "A family member") : "Unclaimed"}
+              {assignment
+                ? (assignment.assignedToName ?? "A family member")
+                : "Unclaimed"}
             </span>
           </div>
         </div>

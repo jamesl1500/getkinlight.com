@@ -7,57 +7,53 @@
 
 .scheduleItem {
   display: grid;
-  grid-template-columns: 5.2rem 1.25rem minmax(0, 1fr);
-  gap: 0.65rem;
-  min-height: 4.85rem;
+  grid-template-columns: 5.5rem 1.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  border-top: 1px solid var(--line);
+  padding: 0.85rem 0;
+
+  &:first-child {
+    border-top: 0;
+  }
 }
 
 .time {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.35rem;
-  padding-top: 0.25rem;
-  color: #557084;
-  font-size: 0.72rem;
-  font-weight: 700;
+  min-height: 1.75rem;
+  color: var(--ink);
+  font-weight: 800;
   white-space: nowrap;
+
+  svg {
+    color: var(--ink-soft);
+  }
 }
 
 .marker {
-  position: relative;
-  z-index: 0;
-  color: #277c79;
+  display: grid;
+  place-items: center;
+  min-height: 1.75rem;
+  color: var(--primary);
 }
 
-.marker::after {
-  position: absolute;
-  z-index: -1;
-  top: 1rem;
-  bottom: -3.85rem;
-  left: 0.46rem;
-  width: 1px;
-  content: "";
-  background: rgba(68, 119, 126, 0.22);
-}
-
-.scheduleItem:last-child .marker::after {
-  display: none;
-}
-
-.scheduleItem[data-kind="appointment"] .marker {
-  color: #c66c4d;
+.scheduleItem[data-kind="appointment"] .marker,
+.scheduleItem[data-kind="meal"] .marker {
+  color: var(--accent);
 }
 .scheduleItem[data-kind="medication"] .marker {
-  color: #3e6fa2;
-}
-.scheduleItem[data-kind="meal"] .marker {
-  color: #947230;
+  color: var(--primary-strong);
 }
 
 .itemCopy {
   min-width: 0;
-  padding: 0 0 1rem;
+  min-height: var(--tap);
+  margin: -0.4rem -0.5rem;
   border: 0;
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.5rem;
   color: inherit;
   background: transparent;
   font: inherit;
@@ -66,55 +62,54 @@
 
 .itemCopy:not(:disabled) {
   cursor: pointer;
-  position: relative;
-  top: -10px;
-}
-.itemCopy:not(:disabled):hover h3 {
-  color: #0b6b69;
-}
-.itemCopy:not(:disabled):focus-visible {
-  border-radius: 4px;
-  outline: 2px solid rgba(23, 111, 110, 0.42);
-  outline-offset: 3px;
+
+  &:hover {
+    background: var(--surface-soft);
+
+    h3 {
+      color: var(--primary-strong);
+      text-decoration: underline;
+    }
+  }
 }
 
 .itemHeading {
   display: flex;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.35rem 0.75rem;
 }
 
 .itemHeading h3 {
   overflow-wrap: anywhere;
   margin: 0;
-  color: #1b4055;
-  font-size: 0.88rem;
+  color: var(--ink);
+  font-size: 1.05rem;
+  line-height: 1.4;
 }
 
 .itemHeading span {
   flex: 0 0 auto;
-  padding: 0.24rem 0.42rem;
-  border-radius: 4px;
-  color: #526f80;
-  background: rgba(255, 255, 255, 0.55);
-  font-size: 0.6rem;
-  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  color: var(--ink-soft);
+  background: var(--surface-soft);
+  font-size: 1.05rem;
+  font-weight: 800;
 }
 
 .itemCopy p,
 .emptyState p {
   margin: 0;
-  color: #61798b;
+  color: var(--ink-soft);
 }
 
 .itemCopy p {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
-  margin-top: 0.38rem;
-  font-size: 0.7rem;
-  text-transform: capitalize;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
 }
 
 .emptyState {
@@ -132,37 +127,34 @@
   place-items: center;
   width: 3rem;
   height: 3rem;
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--line);
   border-radius: 8px;
-  color: #557f80;
-  background: rgba(255, 255, 255, 0.56);
-  box-shadow: inset 0 1px 0 white;
+  color: var(--ink-soft);
+  background: var(--surface);
+  box-shadow: none;
 }
 
 .emptyState h3 {
   margin: 1rem 0 0;
-  color: #284a5e;
-  font-size: 0.95rem;
+  color: var(--ink);
+  font-size: 1.1rem;
 }
 
 .emptyState p {
   max-width: 22rem;
   margin-top: 0.45rem;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   line-height: 1.6;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 30rem) {
+  // Time sits above the title on narrow phones so titles get the full width.
   .scheduleItem {
-    grid-template-columns: 4.5rem 1.1rem minmax(0, 1fr);
-    gap: 0.45rem;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    gap: 0.25rem 0.75rem;
   }
 
-  .itemHeading {
-    display: grid;
-  }
-
-  .itemHeading span {
-    width: fit-content;
+  .time {
+    grid-column: 1 / -1;
   }
 }

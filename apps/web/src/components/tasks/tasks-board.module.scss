@@ -1,7 +1,7 @@
 .page {
   width: min(100%, 84rem);
   margin-inline: auto;
-  color: #17394c;
+  color: var(--ink);
 }
 .emptyPage {
   display: grid;
@@ -9,7 +9,7 @@
   gap: 0.6rem;
   margin-top: 4rem;
   text-align: center;
-  color: #61798b;
+  color: var(--ink-soft);
 }
 .pageHeader {
   display: flex;
@@ -19,34 +19,34 @@
 }
 .pageHeader p {
   margin: 0;
-  color: #6a808d;
-  font-size: 0.68rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
   font-weight: 780;
-  text-transform: uppercase;
 }
 .pageHeader h1 {
   margin: 0.42rem 0 0;
-  color: #11314a;
-  font-family: var(--font-headline), Georgia, serif;
+  color: var(--ink);
+  font-family: var(--font-body), Georgia, serif;
   font-size: clamp(2rem, 4vw, 3.1rem);
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.08;
 }
 .pageHeader > div > span {
   display: block;
   max-width: 42rem;
   margin-top: 0.6rem;
-  color: #61798b;
+  color: var(--ink-soft);
   font-size: 0.92rem;
   line-height: 1.5;
 }
 .error {
   margin: 0.8rem 0 0;
-  color: #b3352f;
-  font-size: 0.82rem;
+  color: var(--danger);
+  font-size: 0.875rem;
 }
 .board {
   display: flex;
+  align-items: flex-start;
   gap: 0.9rem;
   margin-top: 1.6rem;
   padding-bottom: 1rem;
@@ -57,19 +57,11 @@
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  border: 1px solid rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 0.9rem;
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.6),
-      rgba(255, 255, 255, 0.24)
-    ),
-    rgba(255, 255, 255, 0.2);
-  box-shadow:
-    0 16px 36px rgba(29, 70, 87, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  background: var(--surface);
+  box-shadow: none;
 }
 .column header {
   display: flex;
@@ -78,49 +70,60 @@
 }
 .column header h2 {
   margin: 0;
-  color: #11314a;
-  font-size: 0.86rem;
+  color: var(--ink);
+  font-size: 1.05rem;
   font-weight: 750;
 }
 .column header span {
   border-radius: 999px;
   padding: 0.1rem 0.5rem;
-  color: #17394c;
-  background: rgba(28, 110, 99, 0.14);
-  font-size: 0.68rem;
+  color: var(--ink);
+  background: var(--primary-tint);
+  font-size: 0.875rem;
   font-weight: 750;
 }
 .cardList {
   display: grid;
   gap: 0.55rem;
   min-height: 3rem;
+  max-height: 32rem;
+  overflow-y: auto;
+  padding-right: 0.15rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) transparent;
+}
+.cardList::-webkit-scrollbar {
+  width: 6px;
+}
+.cardList::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--primary);
 }
 .emptyColumn {
   margin: 0;
-  color: #8397a4;
-  font-size: 0.78rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
 }
 .card {
   display: grid;
   gap: 0.45rem;
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--line);
   border-radius: 7px;
   padding: 0.7rem 0.75rem;
-  background: rgba(255, 255, 255, 0.65);
+  background: var(--surface);
 }
 .cardHeading span {
   display: inline-block;
   margin-bottom: 0.2rem;
-  color: #1c6e63;
-  font-size: 0.6rem;
+  color: var(--primary);
+  font-size: 1.05rem;
   font-weight: 780;
-  text-transform: uppercase;
 }
 .cardHeading h3 {
   margin: 0;
-  color: #15364e;
-  font-size: 0.88rem;
-  font-weight: 700;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 800;
   line-height: 1.3;
 }
 .cardMeta {
@@ -132,24 +135,38 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  color: #61798b;
-  font-size: 0.72rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
 }
 .card select {
-  border: 1px solid rgba(65, 105, 117, 0.2);
+  border: 2px solid var(--line-strong);
   border-radius: 5px;
   padding: 0.4rem 0.5rem;
-  color: #15364e;
-  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  background: var(--surface);
   font: inherit;
-  font-size: 0.76rem;
+  font-size: 1rem;
 }
 .readOnly {
   display: flex;
   align-items: center;
   gap: 0.3rem;
   margin: 0;
-  color: #8397a4;
-  font-size: 0.68rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
   font-style: italic;
+}
+
+// Phones: one column under another instead of sideways scrolling.
+@media (max-width: 48rem) {
+  .board {
+    flex-direction: column;
+    align-items: stretch;
+    overflow-x: visible;
+  }
+
+  .column {
+    flex: 1 1 auto;
+    width: 100%;
+  }
 }

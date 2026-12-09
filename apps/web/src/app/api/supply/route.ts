@@ -16,12 +16,16 @@ type SupplyRow = {
   care_recipient_id: string | null;
   name: string;
   quantity: string | null;
-  category: "medication" | "diapers" | "groceries" | "hygiene" | "general" | "other";
+  category:
+    "medication" | "diapers" | "groceries" | "hygiene" | "general" | "other";
   is_checked: boolean;
   checked_by: string | null;
   checked_at: string | null;
   created_at: string;
-  care_recipients: { first_name: string; preferred_name: string | null } | { first_name: string; preferred_name: string | null }[] | null;
+  care_recipients:
+    | { first_name: string; preferred_name: string | null }
+    | { first_name: string; preferred_name: string | null }[]
+    | null;
 };
 
 type ProfileRow = {
@@ -38,9 +42,7 @@ function bearerToken(request: Request) {
     : null;
 }
 
-function recipientName(
-  recipient: SupplyRow["care_recipients"],
-) {
+function recipientName(recipient: SupplyRow["care_recipients"]) {
   const person = Array.isArray(recipient) ? recipient[0] : recipient;
   return person ? (person.preferred_name ?? person.first_name) : null;
 }
@@ -131,7 +133,9 @@ export async function GET(request: Request) {
   }
 
   const checkedByIds = Array.from(
-    new Set(items.flatMap((item) => (item.checked_by ? [item.checked_by] : []))),
+    new Set(
+      items.flatMap((item) => (item.checked_by ? [item.checked_by] : [])),
+    ),
   );
   const { data: profiles } = checkedByIds.length
     ? await supabase

@@ -15,6 +15,7 @@ import {
   Platform,
   Pressable,
   ScrollView,
+  type ScrollViewInstance,
   StyleSheet,
   Text,
   TextInput,
@@ -81,16 +82,15 @@ function messageTime(value: string) {
 export function ConversationWorkspace() {
   const scheme = useColorScheme() ?? "light";
   const colors = Colors[scheme];
-  const [workspace, setWorkspace] = useState<ConversationWorkspaceResponse | null>(
-    null,
-  );
+  const [workspace, setWorkspace] =
+    useState<ConversationWorkspaceResponse | null>(null);
   const [messages, setMessages] = useState<HouseholdMessage[]>([]);
   const [presence, setPresence] = useState<ConversationPresence[]>([]);
   const [draft, setDraft] = useState("");
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const typingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -343,7 +343,9 @@ export function ConversationWorkspace() {
         <KinlightBackdrop />
         <View style={styles.loading}>
           <MaterialIcons name="cloud-off" size={30} color={colors.danger} />
-          <Text style={[styles.body, { color: colors.textMuted }]}>{error}</Text>
+          <Text style={[styles.body, { color: colors.textMuted }]}>
+            {error}
+          </Text>
         </View>
       </SafeAreaView>
     );
@@ -430,9 +432,7 @@ export function ConversationWorkspace() {
                   style={[
                     styles.bubbleTime,
                     {
-                      color: isMine
-                        ? colors.background
-                        : colors.textMuted,
+                      color: isMine ? colors.background : colors.textMuted,
                     },
                   ]}
                 >
@@ -485,7 +485,9 @@ export function ConversationWorkspace() {
               styles.sendButton,
               {
                 backgroundColor:
-                  sending || !draft.trim() ? colors.glassStrong : colors.primary,
+                  sending || !draft.trim()
+                    ? colors.glassStrong
+                    : colors.primary,
               },
             ]}
           >

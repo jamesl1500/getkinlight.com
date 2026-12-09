@@ -11,13 +11,19 @@ Use separate Supabase and deployment projects for staging. Never expose a servic
 - `ANTHROPIC_API_KEY`
 - `UPSTASH_REDIS_REST_URL`
 - `UPSTASH_REDIS_REST_TOKEN`
-- `SUPABASE_SECRET_KEY` (server-only account deletion)
+- `SUPABASE_SECRET_KEY` (server only: account deletion, billing webhooks, AI allowance refunds, email-list sign-ups)
+- `KINLIGHT_SITE_URL` (public origin without a trailing slash, used in emails, Stripe return links, the sitemap and social previews)
+- `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`
+- `STRIPE_PRICE_PLUS_MONTHLY`, `STRIPE_PRICE_PLUS_YEARLY` (recurring Prices for Family Plus: $12 a month and $120 a year)
+- `STRIPE_AUTOMATIC_TAX` (`true` only after Stripe Tax registrations are set up)
+- `RESEND_API_KEY`, `EMAIL_FROM` (a sender on a domain verified in Resend)
+- `SUPPORT_INBOX` (where contact-form messages are delivered)
 - `NEXT_PUBLIC_SENTRY_DSN` (optional, consent-gated)
 - `NEXT_PUBLIC_POSTHOG_KEY` (optional, consent-gated)
 - `NEXT_PUBLIC_POSTHOG_HOST` (optional)
 - `KINLIGHT_ENV=staging` (keeps staging out of search results)
 
-The web app serves the versioned API from `/api/v1`. Legacy `/api/*` routes remain temporarily available during migration.
+The web app serves the API only from `/api/v1`. The proxy answers 404 for every other `/api/*` path except `/api/health` and `/api/stripe/webhook`.
 When both Upstash variables are configured, v1 routes use distributed sliding-window rate limits. Local development and provider outages fall back to the bounded in-memory limiter.
 
 ### Expo
@@ -43,6 +49,19 @@ createKinlightApiClient({
 });
 ```
 
+### Billing
+
+1. In Stripe, create a Family Plus product with two recurring Prices (monthly and yearly) and copy their IDs into the price variables.
+2. Add a webhook endpoint at `https://<origin>/api/stripe/webhook` for `checkout.session.completed` and `customer.subscription.created`, `updated`, `deleted`, `paused` and `resumed`. Copy its signing secret into `STRIPE_WEBHOOK_SECRET`.
+3. Turn on the customer portal (cancel, switch between monthly and yearly, update payment method) and Stripe's trial-ending reminder emails.
+4. Test with Stripe test cards: start the 14-day trial, finish checkout, switch interval, cancel, and a failed renewal. Confirm `billing_subscriptions` updates and the plan limits change.
+
+Free households get one household, five people and 10 AI requests a month. Family Plus allows three households, unlimited people and 500 AI requests a month. The database enforces these limits.
+
+### Email
+
+Verify the sending domain in Resend (SPF, DKIM and DMARC) before going live. Sign up for the checklist with a real inbox and check: the confirmation email, the checklist email, the one-click unsubscribe link, and that the follow-ups are cancelled after unsubscribing.
+
 ## Authenticated acceptance
 
 Use a dedicated staging member with a completed profile and household. Never use a production account.
@@ -51,7 +70,7 @@ Use a dedicated staging member with a completed profile and household. Never use
 - `E2E_USER_EMAIL`: dedicated staging member email
 - `E2E_USER_PASSWORD`: dedicated staging member password
 
-When all three variables exist, `pnpm test:e2e` adds the `chromium-staging-auth` project. It signs in through the real UI, verifies the dashboard, scans for serious accessibility violations, and opens the calendar. Without them, only credential-free public browser projects run.
+When all three variables exist, `pnpm test:e2e` adds the `chromium-staging-auth` project. It signs in through the real UI, verifies the dashboard, scans for serious accessibility violations, opens the calendar, and checks the plan and billing page. Without them, only credential-free public browser projects run.
 
 ## Release gate
 

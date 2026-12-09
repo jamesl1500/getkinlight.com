@@ -5,6 +5,12 @@ const mocks = vi.hoisted(() => ({
   createServerClient: vi.fn(),
   createAdminClient: vi.fn(),
   deleteUser: vi.fn(),
+  cancel: vi.fn(),
+  billing: { data: null, error: null } as { data: unknown; error: unknown },
+}));
+
+vi.mock("@/lib/billing", () => ({
+  stripe: () => ({ subscriptions: { cancel: mocks.cancel } }),
 }));
 
 vi.mock("@getkinlight.com/shared", async (importOriginal) => ({
@@ -34,9 +40,13 @@ describe("account deletion API route", () => {
     process.env.NEXT_PUBLIC_SUPABASE_URL = "https://example.supabase.co";
     process.env.SUPABASE_SECRET_KEY = "server-secret";
     mocks.deleteUser.mockResolvedValue({ error: null });
-    mocks.createAdminClient.mockReturnValue({
+    mocks.billing = { data: null, error: null };
+    mocks.cancel.mockResolvedValue({});
+    mocks.createAdminClient.mockImplementation(() => ({
       auth: { admin: { deleteUser: mocks.deleteUser } },
-    });
+      from: createSupabaseMock({ billing_subscriptions: mocks.billing }).client
+        .from,
+    }));
   });
 
   it("requires authentication", async () => {
@@ -108,5 +118,35 @@ describe("account deletion API route", () => {
       message: "Your Kinlight account and personal data were deleted.",
     });
     expect(mocks.deleteUser).toHaveBeenCalledWith("user-1");
+  });
+
+  it("cancels an active Family Plus subscription before deleting", async () => {
+    const supabase = createSupabaseMock({
+      "rpc:prepare_current_account_deletion": { data: {}, error: null },
+    });
+    mocks.createServerClient.mockReturnValue(supabase.client);
+    mocks.billing = {
+      data: { stripe_subscription_id: "sub_1", status: "active" },
+      error: null,
+    };
+    const response = await PATCH(request({ confirmation: "DELETE" }));
+    expect(response.status).toBe(200);
+    expect(mocks.cancel).toHaveBeenCalledWith("sub_1");
+    expect(mocks.deleteUser).toHaveBeenCalledWith("user-1");
+  });
+
+  it("keeps the account when the subscription cannot be cancelled", async () => {
+    const supabase = createSupabaseMock({
+      "rpc:prepare_current_account_deletion": { data: {}, error: null },
+    });
+    mocks.createServerClient.mockReturnValue(supabase.client);
+    mocks.billing = {
+      data: { stripe_subscription_id: "sub_1", status: "trialing" },
+      error: null,
+    };
+    mocks.cancel.mockRejectedValue(new Error("stripe down"));
+    const response = await PATCH(request({ confirmation: "DELETE" }));
+    expect(response.status).toBe(502);
+    expect(mocks.deleteUser).not.toHaveBeenCalled();
   });
 });

@@ -2,7 +2,21 @@ import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { ZodType } from "zod";
 
-const DEFAULT_MODEL = "claude-sonnet-4-6";
+const DEFAULT_MODEL = "claude-sonnet-5-5";
+
+export function aiModel() {
+  return process.env.ANTHROPIC_MODEL || DEFAULT_MODEL;
+}
+
+// Shared by every request. Thinking counts toward max_tokens, so the cap has to
+// leave room for it; effort "low" is what keeps latency and spend down.
+const REQUEST_DEFAULTS = {
+  max_tokens: 16000,
+  cache_control: { type: "ephemeral" as const },
+  betas: ["server-side-fallback-2026-07-01"],
+  // Retries a safety-classifier decline on Anthropic's recommended model.
+  fallbacks: "default" as const,
+};
 
 function client() {
   if (!process.env.ANTHROPIC_API_KEY) {
@@ -19,12 +33,12 @@ export async function generateStructured<T>(
   system: string,
   prompt: string,
 ) {
-  const response = await client().messages.parse({
-    model: process.env.ANTHROPIC_MODEL ?? DEFAULT_MODEL,
-    max_tokens: 4096,
+  const response = await client().beta.messages.parse({
+    ...REQUEST_DEFAULTS,
+    model: aiModel(),
     system,
     messages: [{ role: "user", content: prompt }],
-    output_config: { format: zodOutputFormat(schema) },
+    output_config: { effort: "low", format: zodOutputFormat(schema) },
   });
 
   if (!response.parsed_output) {
@@ -70,14 +84,14 @@ export async function extractDocument<T>(
             data: input.base64,
           },
         };
-  const response = await client().messages.parse({
-    model: process.env.ANTHROPIC_MODEL ?? DEFAULT_MODEL,
-    max_tokens: 4096,
+  const response = await client().beta.messages.parse({
+    ...REQUEST_DEFAULTS,
+    model: aiModel(),
     system,
     messages: [
       { role: "user", content: [media, { type: "text", text: input.prompt }] },
     ],
-    output_config: { format: zodOutputFormat(schema) },
+    output_config: { effort: "low", format: zodOutputFormat(schema) },
   });
 
   if (!response.parsed_output) {
