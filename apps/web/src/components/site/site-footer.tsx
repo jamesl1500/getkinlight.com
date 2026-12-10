@@ -66,7 +66,12 @@ export function SiteFooter() {
           ))}
         </div>
         <div className={styles.bottom}>
-          <p>&copy; {new Date().getFullYear()} Kinlight</p>
+          <p>
+            &copy; {new Date().getFullYear()} Kinlight - Created by{" "}
+            <Link href="https://www.foundryframe.com" className={styles.link}>
+              Foundry Frame
+            </Link>
+          </p>
           <ul>
             <li>
               <Link href="/privacy" className={styles.link}>
